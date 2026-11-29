@@ -22,6 +22,16 @@ Parcours quotidien du 29/11 au 14/12/2026 vers le devoir du 15 décembre (chapit
 - Le contenu suit le vocabulaire et les notations du professeur. Ses PDF sont dans `docs/mathematiques/Chap N/` et ne sont **jamais** commités (`*.pdf` dans `.gitignore`, dépôt public).
 - Tester un autre jour : `index.html?date=2026-12-05`. Profil Parent = aperçu de la progression d'Alexandre, sans enregistrement.
 
+## Physique-chimie (`docs/physique-chimie/`)
+
+Une page par chapitre (`ch1.html`… : cours, mémo, QCM de 15 questions, exercices, bilan) et `revision.html` (QCM mélangé sur tous les chapitres).
+
+- `chapitre.js` : moteur commun, piloté par `<body data-ch="ch1">` (ou `"ch1,ch2,ch3"` pour la révision). Style : `parcours.css` des maths + `chapitre.css`.
+- `donnees/chN.js` : `cours`, `memo`, `competences`, `questions`, `exercices` (même format que les maths ; nouvelles questions **à la fin**).
+- `figures.js` : schémas SVG (`FIGPC.v('becher')`, `FIGPC.picto('toxique')`, `FIGPC.filtration(...)`…).
+- Nouveau chapitre : créer `donnees/chN.js`, copier `ch1.html` en `chN.html`, l'ajouter à `revision.html` et à `docs/cours.js`.
+- PDF du professeur dans `Ch-0N/`, jamais commités.
+
 ## Ajouter une leçon autonome (autres matières)
 
 1. Déposer le fichier HTML dans `docs/<matiere>/` (nom sans accent ni espace).

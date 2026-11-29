@@ -25,7 +25,31 @@ window.COURS = {
         },
       ],
     },
-    { id: 'physique-chimie', nom: 'Physique-Chimie', couleur: '#3fb5a3', icone: '⚗️', lecons: [] },
+    {
+      id: 'physique-chimie', nom: 'Physique-Chimie', couleur: '#3fb5a3', icone: '⚗️',
+      lecons: [
+        {
+          fichier: 'ch1.html',
+          titre: 'Chapitre 1 — Expérimenter en chimie',
+          description: 'Le matériel de chimie à reconnaître et à schématiser, les règles de sécurité et les pictogrammes de danger.',
+        },
+        {
+          fichier: 'ch2.html',
+          titre: 'Chapitre 2 — La matière',
+          description: 'Masse et volume, verre doseur, densité, solubilité, conductivité électrique, fusion et dissolution.',
+        },
+        {
+          fichier: 'ch3.html',
+          titre: 'Chapitre 3 — Les mélanges',
+          description: 'Mélanges homogènes et hétérogènes, décantation, filtration, évaporation, mélanges dangereux.',
+        },
+        {
+          fichier: 'revision.html',
+          titre: 'Révision générale — chapitres 1 à 3',
+          description: 'Un QCM de 20 questions mélangées sur les trois chapitres, et les fiches mémo.',
+        },
+      ],
+    },
     { id: 'svt', nom: 'Sciences Vie & Terre', couleur: '#3aa655', icone: '🌱', lecons: [] },
   ],
 };
