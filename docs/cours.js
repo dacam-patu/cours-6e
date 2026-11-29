@@ -100,6 +100,7 @@ window.COURS = {
     { id: '3e-technologie', dossier: '3e/technologie', nom: 'Technologie', couleur: '#5b6ee1', icone: '⚙️', lecons: [] },
     { id: '3e-arts-plastiques', dossier: '3e/arts-plastiques', nom: 'Arts plastiques', couleur: '#d9482b', icone: '🎨', lecons: [] },
     { id: '3e-education-musicale', dossier: '3e/education-musicale', nom: 'Éducation musicale', couleur: '#e0526a', icone: '🎵', lecons: [] },
+    { id: '3e-bia', dossier: '3e/bia', nom: 'BIA', couleur: '#0b7fc2', icone: '✈️', lecons: [] },
     { id: '3e-brevet', dossier: '3e/brevet', nom: 'Objectif brevet', couleur: '#1f4e9c', icone: '🏆', lecons: [] },
   ],
   },
