@@ -1,0 +1,25 @@
+/* Anglais : mots à écouter, dialogues, schémas. */
+body { --entete: #a8491a; --barre: #6e2e0e; }
+.mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 8px; margin: 12px 0; }
+.mots.larges { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.mots.serres { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+button.mot { margin: 0; background: #fff6ee; color: #18304a; border: 2px solid #f1d3bd; text-align: center; padding: 10px 6px; font-weight: 500; min-height: 58px; }
+button.mot b { display: block; font-size: 1.08em; }
+button.mot span { display: block; font-size: 14px; color: #5b7088; }
+button.mot:active, .phrase:active, .dialogue p:active { background: #ffe1c7; }
+.pastille { display: block; width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 6px; border: 2px solid #18304a55; }
+.pastille.grande { width: 70px; height: 70px; margin: 8px 0; }
+.dialogue { background: #fff6ee; border-left: 5px solid #e07b39; border-radius: 10px; padding: 8px 16px; margin: 12px 0; }
+.dialogue p { margin: 8px 0; cursor: pointer; border-radius: 6px; }
+.dialogue small { display: block; color: #5b7088; }
+.phrase { cursor: pointer; font-weight: 600; background: #fff6ee; border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+.digitale { display: inline-block; font: 700 1.5em ui-monospace, Menlo, Consolas, monospace; background: #18304a; color: #7dffb0; padding: 4px 12px; border-radius: 8px; letter-spacing: 2px; }
+.enonce .digitale { font-size: 1.7em; margin: 6px 0; }
+.ecoute { color: #5b7088; margin: 6px 0 0; }
+/* Schéma des îles Britanniques */
+.pays rect { fill: #eef2f6; stroke: #18304a; stroke-width: 2; transition: fill .3s; }
+.choisir[data-etat="gb"] .pays.gb rect { fill: #9fd8a8; }
+.choisir[data-etat="uk"] .pays.uk rect { fill: #9cc4f5; }
+.choisir[data-etat="bi"] .pays rect { fill: #ffd27a; }
+.choisir .choix button.actif { background: #a8491a; color: #fff; }
+@media print { .son { display: none; } }

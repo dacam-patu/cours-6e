@@ -26,13 +26,21 @@ Parcours quotidien du 29/11 au 14/12/2026 vers le devoir du 15 décembre (chapit
 
 Une page par chapitre (`ch1.html`… : cours, mémo, QCM de 15 questions, exercices, bilan) et `revision.html` (QCM mélangé sur tous les chapitres).
 
-- `chapitre.js` : moteur commun, piloté par `<body data-ch="ch1">` (ou `"ch1,ch2,ch3"` pour la révision). Style : `parcours.css` des maths + `chapitre.css`.
+- `../assets/chapitre.js` : moteur commun, piloté par `<body data-ch="ch1">` (ou `"ch1,ch2,ch3"` pour la révision). Style : `parcours.css` des maths + `chapitre.css`.
 - `donnees/chN.js` : `cours`, `memo`, `competences`, `questions`, `exercices` (même format que les maths ; nouvelles questions **à la fin**).
 - `figures.js` : schémas SVG (`FIGPC.v('becher')`, `FIGPC.picto('toxique')`, `FIGPC.filtration(...)`…).
 - Nouveau chapitre : créer `donnees/chN.js`, copier `ch1.html` en `chN.html`, l'ajouter à `revision.html` et à `docs/cours.js`.
 - `figures.js` contient aussi les animations (SVG animé : `densite`, `solubilite`, `decantation`, `evaporation`, `filtration`…) et le circuit interactif (`circuit`, géré par `chapitre.js`).
 - `images/` : photos et schémas découpés dans les PDF du professeur (`FIGPC.photo('nom')`), commités avec l'accord de l'utilisateur (29/11/2026).
 - PDF du professeur dans `Ch-0N/`, jamais commités.
+
+## Anglais (`docs/anglais/`)
+
+Même moteur que la physique-chimie (`docs/assets/chapitre.js` + `chapitre.css`, communs aux deux matières) : une page par leçon (`u1.html`… `u10.html`) et `revision.html`, avec `<body data-ch="u1" data-matiere="anglais" data-nom="Anglais">`.
+
+- `donnees/u*.js` : les leçons (`LECONS.chapitres.uN`). `outils.js` : `EN.mots`, `EN.dialogue`, `EN.phrase` (tout élément `data-dire` est prononcé en anglais par synthèse vocale), `EN.photo`, `EN.couleurs`, `EN.unionJack`, `EN.iles`.
+- `images/` : découpes des fiches du professeur. Les PDF, la photo et le cahier de texte d'origine ne sont pas commités.
+- Units 1, 2, 4, 5, 6 : d'après les fiches du professeur. Units 3, 7, 8, 9, 10 : d'après le cahier de texte seulement (contenu standard de 6e, à ajuster si les fiches arrivent).
 
 ## Ajouter une leçon autonome (autres matières)
 

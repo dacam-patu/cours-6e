@@ -1,6 +1,6 @@
-/* Compléments de style pour la physique-chimie (la base vient du parcours de maths). */
-.entete { background: #17605a; }
-.barre { background: #0e3d39; }
+/* Compléments de style des matières à chapitres (la base vient du parcours de maths). */
+.entete { background: var(--entete, #17605a); }
+.barre { background: var(--barre, #0e3d39); }
 .materiel { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin: 12px 0; }
 .materiel figure { margin: 0; background: #f4f8fc; border-radius: 12px; padding: 8px 6px; text-align: center; break-inside: avoid; }
 .materiel figcaption { font-size: 15px; line-height: 1.3; }

@@ -1,9 +1,11 @@
-// Moteur des chapitres de physique-chimie.
+// Moteur commun des matières à chapitres (physique-chimie, anglais…).
+// <body data-matiere="anglais" data-nom="Anglais" …> : identifiant et nom de la matière (physique-chimie par défaut).
 // <body data-ch="ch1"> : cours, mémo, QCM, exercices du chapitre.
 // <body data-ch="ch1,ch2,ch3"> : révision générale (QCM mélangé + fiches mémo).
-// Le contenu vient de donnees/*.js (window.PC.chapitres).
+// Le contenu vient de donnees/*.js (window.LECONS.chapitres, ou window.PC.chapitres en physique-chimie).
 (function () {
-  const C = window.Cours6e, P = window.PC, CLE = 'physique-chimie';
+  const C = window.Cours6e, P = window.LECONS || window.PC;
+  const CLE = document.body.dataset.matiere || 'physique-chimie', NOM = document.body.dataset.nom || 'Physique-Chimie';
   const profil = C.profil() || 'alexandre';
   const apercu = profil === 'parent'; // le parent voit la progression d'Alexandre ; ses réponses ne la modifient pas
   const etat = Object.assign({ q: {}, comp: {} }, C.donnees(CLE, 'alexandre') || {});
@@ -142,16 +144,35 @@
   }
 
   racine.replaceChildren(
-    el('div', { class: 'barre' }, el('a', { href: '../index.html#/matiere/physique-chimie' }, '← Physique-Chimie'), el('span', {}, '👤 ' + C.PROFILS[profil])),
-    el('header', { class: 'entete' }, el('small', {}, 'PHYSIQUE-CHIMIE • 6e'), el('h1', {}, titre), el('p', {}, sousTitre)),
+    el('div', { class: 'barre' }, el('a', { href: '../index.html#/matiere/' + CLE }, '← ' + NOM), el('span', {}, '👤 ' + C.PROFILS[profil])),
+    el('header', { class: 'entete' }, el('small', {}, NOM.toUpperCase() + ' • 6e'), el('h1', {}, titre), el('p', {}, sousTitre)),
     el('main', {},
       apercu && el('p', { class: 'apercu' }, 'Mode parent : vos réponses ne modifient pas la progression d’Alexandre (questions à revoir, compétences cochées).'),
       el('nav', { class: 'ancres' }, ...sections.map((s) => el('a', { href: '#' + s.noeud.id }, s.nav))),
       ...sections.map((s) => s.noeud)));
-  document.title = titre + ' – Physique-Chimie 6e';
+  document.title = titre + ' – ' + NOM + ' 6e';
 
   // Schémas interactifs (ex. test de conductivité) : un bouton place l'objet, la lampe réagit.
+  // Prononciation : tout élément avec data-dire est lu à voix haute en anglais quand on le touche.
+  function dire(texte) {
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(texte);
+    u.lang = 'en-GB'; u.rate = 0.85;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
   racine.addEventListener('click', (ev) => {
+    const m = ev.target.closest('[data-dire]');
+    if (m) { dire(m.dataset.dire || m.textContent); return; }
+    // Schémas à choix (ex. carte du Royaume-Uni) : le bouton change l'état du schéma et le texte affiché.
+    const v = ev.target.closest('.choisir [data-val]');
+    if (v) {
+      const z = v.closest('.choisir');
+      z.dataset.etat = v.dataset.val;
+      z.querySelectorAll('[data-val]').forEach((x) => x.classList.toggle('actif', x === v));
+      if (v.dataset.msg) z.querySelector('.resultat').innerHTML = v.dataset.msg;
+      return;
+    }
     const b = ev.target.closest('.anim [data-on]');
     if (!b) return;
     const a = b.closest('.anim');

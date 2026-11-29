@@ -4,7 +4,22 @@
 window.COURS = {
   matieres: [
     { id: 'allemand', nom: 'Allemand LV1', couleur: '#b8974f', icone: '🇩🇪', lecons: [] },
-    { id: 'anglais', nom: 'Anglais LV1', couleur: '#e07b39', icone: '🇬🇧', lecons: [] },
+    {
+      id: 'anglais', nom: 'Anglais LV1', couleur: '#e07b39', icone: '🇬🇧',
+      lecons: [
+        { fichier: 'u1.html', titre: 'Unit 1 — Greetings', description: 'Saluer selon le moment de la journée, « How are you? », dire au revoir.' },
+        { fichier: 'u2.html', titre: 'Unit 2 — Colours', description: 'Les couleurs, « What colour is it? », sa couleur préférée.' },
+        { fichier: 'u3.html', titre: 'Unit 3 — The alphabet and animals', description: 'Épeler, les sons des lettres, les animaux.' },
+        { fichier: 'u4.html', titre: 'Unit 4 — Numbers', description: 'Les nombres de 1 à 100 et les nombres ordinaux (1st, 2nd, 3rd…).' },
+        { fichier: 'u5.html', titre: 'Unit 5 — Days, months and seasons', description: 'Les jours, les mois, les saisons, hier et demain, Halloween.' },
+        { fichier: 'u6.html', titre: 'Unit 6 — What’s the date?', description: 'Écrire et dire la date, l’anniversaire, les questions pour se présenter.' },
+        { fichier: 'u7.html', titre: 'Unit 7 — What time is it?', description: 'L’heure digitale, o’clock, a.m. et p.m.' },
+        { fichier: 'u8.html', titre: 'Unit 8 — What’s the weather like?', description: 'La météo et les adjectifs du temps.' },
+        { fichier: 'u9.html', titre: 'Unit 9 — The classroom', description: 'La classe, les affaires scolaires, l’anglais de la classe, les questions en WH-.' },
+        { fichier: 'u10.html', titre: 'Unit 10 — The United Kingdom', description: 'Great Britain, the United Kingdom, the British Isles, les capitales, le Union Jack.' },
+        { fichier: 'revision.html', titre: 'Révision générale — units 1 à 10', description: 'Un QCM de 20 questions mélangées sur toutes les leçons, et les fiches mémo.' },
+      ],
+    },
     { id: 'arts-plastiques', nom: 'Arts plastiques', couleur: '#d9482b', icone: '🎨', lecons: [] },
     { id: 'devoirs-faits', nom: 'Devoirs faits', couleur: '#1f4e9c', icone: '📝', lecons: [] },
     { id: 'education-musicale', nom: 'Éducation musicale', couleur: '#e0526a', icone: '🎵', lecons: [] },

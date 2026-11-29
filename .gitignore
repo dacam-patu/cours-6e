@@ -4,3 +4,5 @@ Thumbs.db
 
 # Documents du professeur : sources de travail, jamais publies sur le site public
 *.pdf
+docs/anglais/IMG_*.jpeg
+docs/anglais/cahier de texte du prof.txt
