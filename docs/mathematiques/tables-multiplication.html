@@ -26,6 +26,20 @@
   .pave button { margin: 0; font-size: 26px; padding: 16px 0; background: #edf4fb; color: #18304a; }
   .pave button.valider { background: #16836b; color: #fff; }
   [hidden] { display: none !important; }
+  .fiches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; margin: 14px 0; }
+  @media (max-width: 620px) { .fiches { grid-template-columns: repeat(2, 1fr); } }
+  .fiche { position: relative; background: var(--c); border-radius: 4px 14px 14px 14px; padding: 30px 10px 12px; min-height: 120px; break-inside: avoid; }
+  .fiche .numero { position: absolute; top: -8px; left: -6px; background: var(--f); border-radius: 50%; width: 46px; height: 38px; display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+  .fiche table { width: auto; margin: 0 auto; border: 0; font-size: clamp(16px, 2.5vw, 21px); }
+  .fiche td { border: 0; padding: 1px 5px; text-align: right; font-weight: 500; }
+  .fiches.pleines { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 700px) { .fiches.pleines { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 460px) { .fiches.pleines { grid-template-columns: repeat(2, 1fr); } }
+  .fiche.pleine { background: #fff; border: 5px solid var(--c); border-radius: 10px; padding: 0 0 8px; overflow: hidden; }
+  .fiche.pleine .bandeau { background: var(--c); color: #fff; text-align: center; font-size: 26px; font-weight: 800; padding: 2px 0 6px; margin-bottom: 8px; }
+  .fiche.pleine table { font-size: clamp(14px, 2.1vw, 19px); }
+  .fiche.pleine td { padding: 2px 3px; }
+  @media print { #tables, #entrainement, .entete p { display: none; } .fiche { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   .pave button.effacer { background: #fde3e5; }
   .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 420px; margin: 10px auto; }
   .options button.option { margin: 0; text-align: center; font-size: 28px; font-weight: 700; padding: 18px 0; }
@@ -34,7 +48,7 @@
 <body>
 <header class="entete"><small>MATHÉMATIQUES • 6e</small><h1>Tables de multiplication</h1><p>Je les revois, puis je m’entraîne jusqu’à les savoir par cœur.</p></header>
 <main>
-<nav class="ancres"><a href="#tables">Les tables</a><a href="#entrainement">Je m’entraîne</a></nav>
+<nav class="ancres"><a href="#tables">Le tableau</a><a href="#fiches">Les tables à apprendre</a><a href="#entrainement">Je m’entraîne</a></nav>
 
 <section id="tables">
   <h2>Les tables de 1 à 10</h2>
@@ -43,6 +57,14 @@
   <p class="message" id="lecture"></p>
   <div class="liste-table" id="liste"></div>
   <div class="astuce"><p><b>Astuces :</b> on peut échanger les deux nombres (7 × 8 = 8 × 7). Multiplier par 10, c’est ajouter un zéro. Pour la table de 9 : la somme des chiffres du résultat fait toujours 9 (9 × 7 = 63 et 6 + 3 = 9).</p></div>
+</section>
+
+<section id="fiches">
+  <h2>Les tables à apprendre</h2>
+  <p id="texte-fiches"></p>
+  <div class="fiches" id="cartes"></div>
+  <button class="secondaire" id="bascule"></button>
+  <button class="secondaire" onclick="window.print()">Imprimer</button>
 </section>
 
 <section id="entrainement">
@@ -92,6 +114,42 @@
     $('liste').replaceChildren(...(table ? Array.from({ length: 10 }, (_, i) => el('span', '', table + ' × ' + (i + 1) + ' = ' + table * (i + 1))) : []));
   }
   dessiner(7, null);
+
+  // ----- Fiches classiques, une carte par table -----
+  // Par défaut chaque table commence à n × n : les calculs précédents sont déjà dans les tables d'avant (3 × 2 = 2 × 3).
+  const COULEURS = [['#eaf58c', '#d3ea4e'], ['#a9f08f', '#7fe05e'], ['#8ef5c0', '#5fe3a0'], ['#93f1f5', '#62dfe6'],
+    ['#93cdf5', '#62b3ec'], ['#93a8f5', '#6d86ee'], ['#c79af2', '#ad72ea'], ['#f08cf0', '#e25fe2']];
+  const VIVES = ['#12b312', '#7dd000', '#00c2cf', '#3fa9e8', '#6676e2', '#9a7be0', '#c4008f', '#e56fc8', '#fb8c55', '#ee5a5a'];
+  let completes = true;
+  function fiches() {
+    const lignes = (n, de, a) => {
+      const t = el('table');
+      for (let m = de; m <= a; m++) {
+        const tr = el('tr'); tr.append(el('td', '', n), el('td', '', '×'), el('td', '', m), el('td', '', '='), el('td', '', n * m)); t.append(tr);
+      }
+      return t;
+    };
+    $('cartes').className = completes ? 'fiches pleines' : 'fiches';
+    $('cartes').replaceChildren(...(completes
+      // Tables complètes de 1 à 10 : bandeau de couleur et cadre.
+      ? VIVES.map((couleur, k) => {
+        const carte = el('div', 'fiche pleine'); carte.style.setProperty('--c', couleur);
+        carte.append(el('div', 'bandeau', (k + 1) + ' ×'), lignes(k + 1, 1, 10));
+        return carte;
+      })
+      // Tables sans doublons : chaque table commence à n × n.
+      : [2, 3, 4, 5, 6, 7, 8, 9].map((n, k) => {
+        const carte = el('div', 'fiche'); carte.style.setProperty('--c', COULEURS[k][0]); carte.style.setProperty('--f', COULEURS[k][1]);
+        carte.append(el('span', 'numero', n), lignes(n, n, 9));
+        return carte;
+      })));
+    $('texte-fiches').textContent = completes
+      ? 'Les dix tables complètes, de × 1 à × 10.'
+      : 'Chaque table commence à son carré (3 × 3, 4 × 4…). Les calculs d’avant sont déjà connus : 3 × 2, c’est 2 × 3. Il ne reste que 36 calculs à savoir par cœur !';
+    $('bascule').textContent = completes ? 'Afficher les tables sans les doublons' : 'Afficher les tables complètes';
+  }
+  $('bascule').onclick = () => { completes = !completes; fiches(); };
+  fiches();
 
   // ----- Entraînement -----
   const NB = 20;
