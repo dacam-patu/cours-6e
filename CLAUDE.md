@@ -29,6 +29,13 @@ Parcours quotidien du 29/11 au 14/12/2026 vers le devoir du 15 décembre (chapit
 3. À la fin du QCM, appeler `Cours6e.enregistrerScore(note, sur)` pour que la note apparaisse sur l'accueil.
 4. Ajouter la leçon dans `docs/cours.js` (`fichier`, `titre`, `description`).
 
+## Déploiement
+
+- Site en production : https://cours.mypatuelec.cloud (VPS Hostinger `72.62.250.136`, Ubuntu, Dokploy + Traefik).
+- Monté comme l'inventaire, hors Dokploy : code dans `/opt/cours-6e/src`, conteneur `cours-6e` (image nginx construite depuis `Dockerfile`), routage dans `/etc/dokploy/traefik/dynamic/cours-6e.yml`.
+- Après chaque `git push`, mettre le VPS à jour : `ssh root@72.62.250.136 /opt/cours-6e/mettre-a-jour.sh`.
+- GitHub Pages (`dacam-patu.github.io/cours-6e`) sert aussi `docs/` tant qu'il n'est pas désactivé.
+
 ## Conventions
 
 - Interface et contenu en français, niveau 6e, gros boutons tactiles (iPad).
