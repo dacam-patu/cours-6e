@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tables de multiplication</title>
+<link rel="stylesheet" href="parcours/parcours.css">
+<style>
+  .grille-tables { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: clamp(12px, 2.6vw, 19px); }
+  .grille-tables th, .grille-tables td { padding: 8px 2px; }
+  .grille-tables th { cursor: pointer; background: #163e68; color: #fff; }
+  .grille-tables td.ligne, .grille-tables td.colonne { background: #e4f1ff; }
+  .grille-tables td.croise { background: #16836b; color: #fff; font-weight: 800; }
+  .grille-tables th.actif { background: #16836b; }
+  .puces { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .puce { background: #e3ebf3; color: #18304a; min-width: 52px; margin: 0; }
+  .puce.on { background: #1766a5; color: #fff; }
+  .liste-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 16px; font-size: 20px; margin-top: 12px; }
+  .calcul { font-size: clamp(38px, 9vw, 60px); font-weight: 800; text-align: center; margin: 14px 0 6px; }
+  .calcul .rep { display: inline-block; min-width: 2.2ch; border-bottom: 4px solid #1766a5; color: #1766a5; }
+  .calcul.ok .rep { color: #08764e; border-color: #08764e; }
+  .calcul.ko .rep { color: #b52e37; border-color: #b52e37; }
+  .message { text-align: center; min-height: 1.6em; font-weight: 600; }
+  .pave { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 340px; margin: 10px auto; }
+  .pave button { margin: 0; font-size: 26px; padding: 16px 0; background: #edf4fb; color: #18304a; }
+  .pave button.valider { background: #16836b; color: #fff; }
+  [hidden] { display: none !important; }
+  .pave button.effacer { background: #fde3e5; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 420px; margin: 10px auto; }
+  .options button.option { margin: 0; text-align: center; font-size: 28px; font-weight: 700; padding: 18px 0; }
+</style>
+</head>
+<body>
+<header class="entete"><small>MATHÉMATIQUES • 6e</small><h1>Tables de multiplication</h1><p>Je les revois, puis je m’entraîne jusqu’à les savoir par cœur.</p></header>
+<main>
+<nav class="ancres"><a href="#tables">Les tables</a><a href="#entrainement">Je m’entraîne</a></nav>
+
+<section id="tables">
+  <h2>Les tables de 1 à 10</h2>
+  <p>Touche un nombre de la première ligne pour afficher sa table. Touche une case pour voir quel calcul elle représente.</p>
+  <div class="defile"><table class="grille-tables" id="grille"></table></div>
+  <p class="message" id="lecture"></p>
+  <div class="liste-table" id="liste"></div>
+  <div class="astuce"><p><b>Astuces :</b> on peut échanger les deux nombres (7 × 8 = 8 × 7). Multiplier par 10, c’est ajouter un zéro. Pour la table de 9 : la somme des chiffres du résultat fait toujours 9 (9 × 7 = 63 et 6 + 3 = 9).</p></div>
+</section>
+
+<section id="entrainement">
+  <h2>Je m’entraîne</h2>
+  <div id="reglages">
+    <p>Choisis les tables à travailler :</p>
+    <div class="puces" id="choix"></div>
+    <button class="secondaire" id="toutes">Toutes</button><button class="secondaire" id="difficiles">Les plus difficiles (6 à 9)</button>
+    <p>Choisis ta façon de répondre :</p>
+    <div class="puces"><button class="puce on" id="mode-qcm">QCM : 4 réponses au choix</button><button class="puce" id="mode-saisie">Je tape la réponse</button></div>
+    <p><button class="grand" id="demarrer">Commencer 20 calculs ▶</button></p>
+  </div>
+  <div id="jeu" hidden>
+    <progress id="barre" max="20" value="0"></progress>
+    <p class="compteur" id="compteur"></p>
+    <p class="calcul" id="calcul"></p>
+    <p class="message" id="message"></p>
+    <div class="options" id="options"></div>
+    <div class="pave" id="pave"></div>
+  </div>
+  <div id="resultat" hidden></div>
+</section>
+</main>
+
+<script src="../assets/commun.js" data-lecon></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+
+  // ----- Affichage des tables -----
+  const grille = $('grille');
+  function dessiner(table, ligne) {
+    grille.replaceChildren();
+    const tete = el('tr'); tete.append(el('th', '', '×'));
+    for (let c = 1; c <= 10; c++) { const th = el('th', c === table ? 'actif' : '', c); th.onclick = () => dessiner(c, null); tete.append(th); }
+    grille.append(tete);
+    for (let l = 1; l <= 10; l++) {
+      const tr = el('tr'); const th = el('th', l === ligne ? 'actif' : '', l); th.onclick = () => dessiner(table, l); tr.append(th);
+      for (let c = 1; c <= 10; c++) {
+        const cls = c === table && l === ligne ? 'croise' : c === table ? 'colonne' : l === ligne ? 'ligne' : '';
+        const td = el('td', cls, l * c); td.onclick = () => dessiner(c, l); tr.append(td);
+      }
+      grille.append(tr);
+    }
+    $('lecture').textContent = table && ligne ? ligne + ' × ' + table + ' = ' + ligne * table : '';
+    $('liste').replaceChildren(...(table ? Array.from({ length: 10 }, (_, i) => el('span', '', table + ' × ' + (i + 1) + ' = ' + table * (i + 1))) : []));
+  }
+  dessiner(7, null);
+
+  // ----- Entraînement -----
+  const NB = 20;
+  let choisies = new Set([2, 3, 4, 5]), questions, i, bons, erreurs, saisie, bloque, debut;
+  function puces() {
+    $('choix').replaceChildren(...[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => {
+      const b = el('button', 'puce' + (choisies.has(n) ? ' on' : ''), n);
+      b.onclick = () => { choisies.has(n) ? choisies.delete(n) : choisies.add(n); puces(); };
+      return b;
+    }));
+    $('demarrer').disabled = choisies.size === 0;
+  }
+  $('toutes').onclick = () => { choisies = new Set([2, 3, 4, 5, 6, 7, 8, 9, 10]); puces(); };
+  $('difficiles').onclick = () => { choisies = new Set([6, 7, 8, 9]); puces(); };
+  puces();
+
+  function tirer() {
+    const tous = [];
+    choisies.forEach((t) => { for (let n = 2; n <= 10; n++) tous.push([t, n]); });
+    for (let k = tous.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [tous[k], tous[j]] = [tous[j], tous[k]]; }
+    const liste = [];
+    while (liste.length < NB) liste.push(...tous);
+    return liste.slice(0, NB).map(([a, b]) => (Math.random() < 0.5 ? [a, b] : [b, a]));
+  }
+  function afficher() {
+    const [a, b] = questions[i];
+    $('barre').value = i;
+    $('compteur').textContent = 'Calcul ' + (i + 1) + ' / ' + NB;
+    $('calcul').className = 'calcul';
+    $('calcul').replaceChildren(a + ' × ' + b + ' = ', el('span', 'rep', saisie || ' '));
+  }
+  // QCM : la bonne réponse et trois erreurs « classiques » (table voisine, résultat voisin).
+  function propositions(a, b) {
+    const bonne = a * b, faux = new Set();
+    const candidats = [a * (b + 1), a * (b - 1), (a + 1) * b, (a - 1) * b, bonne + 10, bonne - 10, bonne + 2, bonne - 2, bonne + 1, bonne - 1]
+      .sort(() => Math.random() - 0.5);
+    for (const c of candidats) { if (faux.size < 3 && c > 0 && c !== bonne) faux.add(c); }
+    return [bonne, ...faux].sort(() => Math.random() - 0.5);
+  }
+  function afficherOptions() {
+    const [a, b] = questions[i];
+    $('options').replaceChildren(...propositions(a, b).map((v) => {
+      const bouton = el('button', 'option', v);
+      bouton.onclick = () => {
+        if (bloque) return;
+        saisie = String(v); afficher();
+        [...$('options').children].forEach((x) => { x.disabled = true; if (Number(x.textContent) === a * b) x.classList.add('juste'); });
+        if (v !== a * b) bouton.classList.add('faux');
+        valider();
+      };
+      return bouton;
+    }));
+  }
+  function nouvelleQuestion() { afficher(); if (mode === 'qcm') afficherOptions(); }
+  let mode = 'qcm';
+  function choisirMode(m) {
+    mode = m;
+    $('mode-qcm').classList.toggle('on', m === 'qcm'); $('mode-saisie').classList.toggle('on', m === 'saisie');
+  }
+  $('mode-qcm').onclick = () => choisirMode('qcm');
+  $('mode-saisie').onclick = () => choisirMode('saisie');
+  function suivant() { i++; saisie = ''; bloque = false; $('message').textContent = ''; if (i === NB) fin(); else nouvelleQuestion(); }
+  function valider() {
+    if (bloque || saisie === '') return;
+    const [a, b] = questions[i], ok = Number(saisie) === a * b;
+    bloque = true;
+    $('calcul').classList.add(ok ? 'ok' : 'ko');
+    if (ok) { bons++; $('message').textContent = '✓ Bravo !'; setTimeout(suivant, 600); }
+    else { erreurs.push([a, b, saisie]); $('message').textContent = '✗ ' + a + ' × ' + b + ' = ' + a * b; setTimeout(suivant, 2200); }
+  }
+  function touche(t) {
+    if (bloque || mode !== 'saisie') return;
+    if (t === 'OK') return valider();
+    if (t === '⌫') saisie = saisie.slice(0, -1); else if (saisie.length < 3) saisie += t;
+    afficher();
+  }
+  $('pave').append(...['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', 'OK'].map((t) => {
+    const b = el('button', t === 'OK' ? 'valider' : t === '⌫' ? 'effacer' : '', t); b.onclick = () => touche(t); return b;
+  }));
+  document.addEventListener('keydown', (e) => {
+    if ($('jeu').hidden) return;
+    if (/^[0-9]$/.test(e.key)) touche(e.key); else if (e.key === 'Enter') touche('OK'); else if (e.key === 'Backspace') touche('⌫');
+  });
+  $('demarrer').onclick = () => {
+    questions = tirer(); i = 0; bons = 0; erreurs = []; saisie = ''; bloque = false; debut = Date.now();
+    $('reglages').hidden = true; $('resultat').hidden = true; $('jeu').hidden = false;
+    $('pave').hidden = mode !== 'saisie'; $('options').hidden = mode !== 'qcm';
+    nouvelleQuestion();
+  };
+  function fin() {
+    const duree = Math.round((Date.now() - debut) / 1000);
+    if (window.Cours6e) Cours6e.enregistrerScore(bons, NB);
+    const r = $('resultat');
+    r.replaceChildren(
+      el('p', 'note-finale ' + (bons >= 16 ? 'bon' : 'faible'), bons + ' / ' + NB),
+      el('p', '', 'En ' + Math.floor(duree / 60) + ' min ' + (duree % 60) + ' s — tables : ' + [...choisies].sort((x, y) => x - y).join(', ') + '.'),
+      el('p', '', bons === NB ? 'Parfait ! Essaie maintenant d’aller plus vite, ou ajoute des tables.' : bons >= 16 ? 'Bien joué ! Revois les calculs ci-dessous.' : 'Relis les tables puis recommence : ça va rentrer.'));
+    if (erreurs.length) {
+      r.append(el('h3', '', 'À revoir'), ...erreurs.map(([a, b, rep]) => el('p', '', a + ' × ' + b + ' = ' + a * b + '   (tu avais répondu ' + rep + ')')));
+    }
+    const encore = el('button', '', 'Recommencer'); encore.onclick = () => $('demarrer').click();
+    const changer = el('button', 'secondaire', 'Changer de tables'); changer.onclick = () => { r.hidden = true; $('reglages').hidden = false; };
+    r.append(encore, changer);
+    $('jeu').hidden = true; r.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

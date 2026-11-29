@@ -18,6 +18,11 @@ window.COURS = {
           titre: 'Parcours de révision — devoir du 15 décembre',
           description: 'Chapitres 1 à 6 : une séance par jour du 29 novembre au 14 décembre (cours, QCM, exercices, devoirs blancs).',
         },
+        {
+          fichier: 'tables-multiplication.html',
+          titre: 'Tables de multiplication',
+          description: 'Les tables de 1 à 10 à consulter, puis un entraînement de 20 calculs (QCM ou réponse à taper) sur les tables de son choix.',
+        },
       ],
     },
     { id: 'physique-chimie', nom: 'Physique-Chimie', couleur: '#3fb5a3', icone: '⚗️', lecons: [] },
