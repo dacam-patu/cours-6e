@@ -65,6 +65,16 @@ window.COURS = {
         },
       ],
     },
-    { id: 'svt', nom: 'Sciences Vie & Terre', couleur: '#3aa655', icone: '🌱', lecons: [] },
+    {
+      id: 'svt', nom: 'Sciences Vie & Terre', couleur: '#3aa655', icone: '🌱',
+      lecons: [
+        { fichier: 's1.html', titre: 'Objectif 1 — La démarche scientifique', description: 'SVT, biologiste et géologue, les 7 étapes de la démarche scientifique.' },
+        { fichier: 's2.html', titre: 'Objectif 1 — Mon environnement proche', description: 'Éléments naturels ou créés par l’Homme, vivant ou non vivant, composantes de l’environnement.' },
+        { fichier: 's3.html', titre: 'Panorama du monde vivant I — L’apparition de la vie sur Terre', description: 'Système solaire, température et atmosphère, formation des océans, premières bactéries.' },
+        { fichier: 's4.html', titre: 'Panorama du monde vivant II — Les fossiles et l’histoire de la vie', description: 'Fossilisation, 3,5 milliards d’années d’évolution, groupes emboîtés, les oiseaux sont des dinosaures.' },
+        { fichier: 's5.html', titre: 'Panorama du monde vivant III — La notion d’espèce', description: 'Biodiversité, définition de l’espèce, l’âne et le cheval, les hybrides.' },
+        { fichier: 'revision.html', titre: 'Révision générale', description: 'Un QCM de 20 questions mélangées sur toutes les leçons, et les fiches mémo.' },
+      ],
+    },
   ],
 };

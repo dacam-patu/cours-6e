@@ -42,6 +42,14 @@ Même moteur que la physique-chimie (`docs/assets/chapitre.js` + `chapitre.css`,
 - `images/` : découpes des fiches du professeur. Les PDF, la photo et le cahier de texte d'origine ne sont pas commités.
 - Units 1, 2, 4, 5, 6 : d'après les fiches du professeur. Units 3, 7, 8, 9, 10 : d'après le cahier de texte seulement (contenu standard de 6e, à ajuster si les fiches arrivent).
 
+## SVT (`docs/svt/`)
+
+Même moteur commun (`assets/chapitre.js`) : `s1.html`… `s5.html` et `revision.html`, avec `<body data-ch="s1" data-matiere="svt" data-nom="SVT">`.
+
+- `donnees/s*.js` : les leçons. `outils.js` : `SV.photo` et les animations (`SV.demarche`, `SV.systemeSolaire`, `SV.effetSerre`, `SV.oceans`, `SV.fossilisation`, `SV.frise`, `SV.boites`, `SV.hybride`).
+- `images/` : découpes des activités du professeur. Les PDF, le cahier de texte et l'image Phylogène d'origine ne sont pas commités.
+- L'activité 2b (histoire de la vie) n'a pas de document : seule sa conclusion (cahier de texte) est reprise. L'activité 3-A n'a pas de corrigé du professeur.
+
 ## Ajouter une leçon autonome (autres matières)
 
 1. Déposer le fichier HTML dans `docs/<matiere>/` (nom sans accent ni espace).

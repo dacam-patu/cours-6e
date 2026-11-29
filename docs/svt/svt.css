@@ -1,0 +1,12 @@
+/* SVT : boîtes emboîtées et couleurs de la matière. */
+body { --entete: #23743a; --barre: #154a24; }
+.boites { margin: 12px 0; overflow-x: auto; }
+.boite { border: 2px solid #18304a; border-radius: 8px; padding: 6px 8px 8px; margin: 6px 0 0; background: #fff; transition: background .3s; min-width: 0; }
+.boite > b { display: block; text-align: center; border-radius: 5px; padding: 3px 6px; margin-bottom: 4px; }
+.boite > span { display: block; padding: 1px 4px; }
+.boite .cote { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.boite .cote > .boite { flex: 1 1 150px; }
+.g-doigts > b { background: #3f8f8f; color: #fff; } .g-vert > b { background: #d9628c; color: #fff; } .g-trou > b { background: #f3dcae; }
+.g-clav > b { background: #dcdcfb; } .g-dents > b { background: #b9c9e6; } .g-pouce > b { background: #f26a5a; color: #fff; }
+.choisir[data-etat="doigts"] .g-doigts, .choisir[data-etat="trou"] .g-trou, .choisir[data-etat="clav"] .g-clav, .choisir[data-etat="dents"] .g-dents { background: #fff3b0; }
+.choisir .choix button.actif { background: #23743a; color: #fff; }
