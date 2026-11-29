@@ -30,6 +30,8 @@ Une page par chapitre (`ch1.html`… : cours, mémo, QCM de 15 questions, exerci
 - `donnees/chN.js` : `cours`, `memo`, `competences`, `questions`, `exercices` (même format que les maths ; nouvelles questions **à la fin**).
 - `figures.js` : schémas SVG (`FIGPC.v('becher')`, `FIGPC.picto('toxique')`, `FIGPC.filtration(...)`…).
 - Nouveau chapitre : créer `donnees/chN.js`, copier `ch1.html` en `chN.html`, l'ajouter à `revision.html` et à `docs/cours.js`.
+- `figures.js` contient aussi les animations (SVG animé : `densite`, `solubilite`, `decantation`, `evaporation`, `filtration`…) et le circuit interactif (`circuit`, géré par `chapitre.js`).
+- `images/` : photos et schémas découpés dans les PDF du professeur (`FIGPC.photo('nom')`), commités avec l'accord de l'utilisateur (29/11/2026).
 - PDF du professeur dans `Ch-0N/`, jamais commités.
 
 ## Ajouter une leçon autonome (autres matières)

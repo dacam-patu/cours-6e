@@ -9,3 +9,22 @@
 .enonce h3 { font-size: 1em; margin: 8px 0; }
 summary svg.fig { margin: 8px 0; }
 ol li, ul li { margin: 4px 0; }
+
+/* Animations et photos */
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin: 12px 0; }
+.trio figure { margin: 0; background: #f4f8fc; border-radius: 12px; padding: 8px; text-align: center; break-inside: avoid; }
+.anim { background: #f4f8fc; border-radius: 12px; padding: 10px 14px; margin: 12px 0; }
+.anim .lampe { fill: #fff; stroke: #18304a; stroke-width: 2; transition: fill .3s; }
+.anim .rayons { opacity: 0; stroke: #e0a51c; stroke-width: 3; stroke-linecap: round; transition: opacity .3s; }
+.anim[data-etat="on"] .lampe { fill: #ffd84a; }
+.anim[data-etat="on"] .rayons { opacity: 1; }
+.anim .echantillon { fill: #dfe7ef; stroke: #18304a; stroke-width: 2; stroke-dasharray: 5 4; }
+.anim .echantillon.pose { fill: #9fb3c8; stroke-dasharray: none; }
+.anim .choix button.actif { background: #17605a; color: #fff; }
+.anim .resultat { font-weight: 600; margin: 4px 0; }
+img.photo { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 8px; margin: 12px 0; }
+.photos img.photo { width: 100%; margin: 0; }
+.materiel img.photo { margin: 4px auto 6px; border-radius: 6px; }
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; align-items: center; margin: 12px 0; }
+.duo > * { margin: 0 auto; }

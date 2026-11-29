@@ -5,6 +5,9 @@ PC.chapitres.ch3 = {
   cours: `
 <h3>1. Distinguer mélange homogène et mélange hétérogène</h3>
 <p><b>Activité :</b> Victor boit un jus d’orange avec pulpe, Mélina une tisane de verveine sucrée.</p>
+<div class="duo">${FIGPC.photo('ch3-jus', 'Jus d’orange avant et après agitation', 220)}${FIGPC.photo('ch3-tisane', 'Préparation de la tisane de verveine')}</div>
+<p class="compteur">À gauche : le jus d’orange avant et après agitation. À droite : la préparation de la tisane de verveine.</p>
+${FIGPC.boissons()}
 <div class="def"><p>Si on <b>ne distingue pas</b> les différents constituants d’un mélange à l’œil nu : c’est un <b>mélange homogène</b>.</p>
 <p>Si on <b>peut distinguer</b> les différents constituants d’un mélange à l’œil nu : c’est un <b>mélange hétérogène</b>.</p>
 <p>Un solide est <b>soluble</b> s’il se dissout dans un liquide pour donner une solution qui reste homogène.</p></div>
@@ -22,8 +25,14 @@ PC.chapitres.ch3 = {
 <div class="retenir"><p>La <b>décantation</b> consiste à laisser tomber au fond du récipient les constituants solides ou liquides non solubles d’un mélange.</p>
 <p>La <b>filtration</b> permet de retirer les solides en suspension dans un mélange. Le filtre utilisé <b>retient les constituants solides</b> et <b>laisse passer les constituants liquides</b>.</p>
 <p>L’<b>évaporation</b> permet de récupérer les solides dissous dans un mélange. Lors de l’évaporation du liquide, les constituants solides qui étaient dissous redeviennent solides et sont visibles dans le récipient. Ce phénomène peut prendre plusieurs jours, on peut l’<b>accélérer en chauffant</b>.</p></div>
-${FIGPC.filtration('eau boueuse', 'liquide filtré')}
+<div class="trio">
+<figure>${FIGPC.decantation()}<figcaption><b>Décantation</b></figcaption></figure>
+<figure>${FIGPC.filtration('eau boueuse', 'liquide filtré')}<figcaption><b>Filtration</b></figcaption></figure>
+<figure>${FIGPC.evaporation()}<figcaption><b>Évaporation</b></figcaption></figure>
+</div>
+<div class="duo">${FIGPC.photo('ch3-filtration', 'Filtration d’une eau boueuse')}${FIGPC.photo('ch3-marais', 'Évaporation de l’eau dans les marais salants')}</div>
 <p><b>Exemples :</b> le filtre retient la boue d’une eau boueuse ; l’eau qui le traverse est limpide. Dans les marais salants, l’eau de mer s’évapore au Soleil et il reste des cristaux de sel.</p>
+${FIGPC.photo('ch3-defi', 'Mélange de sel et de poivre', 300)}
 <p><b>Le défi de Manon : séparer le sel du poivre.</b> Quand on ajoute de l’eau au mélange, le sel se dissout et le poivre reste visible.</p>
 <div class="def"><p><b>Protocole</b></p><ol>
 <li>Mettre le mélange de sel et de poivre dans un bécher, y ajouter de l’eau et agiter longuement avec un agitateur afin de dissoudre entièrement le sel.</li>
@@ -32,7 +41,9 @@ ${FIGPC.filtration('eau boueuse', 'liquide filtré')}
 <li>Chauffer le liquide obtenu après filtration dans un bécher, pour faire évaporer l’eau.</li>
 <li>Lorsque toute l’eau s’est évaporée, récupérer le sel au fond du bécher.</li></ol></div>
 <p><b>Comment faire une filtration :</b> 1) je plie le papier filtre de moitié ; 2) je le replie une seconde fois de moitié ; 3) je dépose le cône dans un entonnoir (3 épaisseurs de papier d’un côté et une de l’autre) ; 4) je mouille le papier filtre pour le faire adhérer à l’entonnoir ; 5) je place mon entonnoir dans un contenant ; 6) je verse délicatement le mélange à filtrer ; 7) les particules solides sont dans le papier filtre et le liquide est dans mon contenant.</p>
+${FIGPC.photo('ch3-etapes-filtration', 'Comment faire une filtration, en 7 étapes')}
 <p><b>Fiche méthode — Schématiser un dispositif expérimental</b></p>
+${FIGPC.photo('ch3-methode', 'Fiche méthode : les 6 étapes du schéma')}
 <ol>
 <li>Prendre un crayon à papier et une règle. Dessiner l’élément qui est posé sur la table (l’erlenmeyer).</li>
 <li>Dessiner l’élément suivant (l’entonnoir posé sur l’erlenmeyer : il doit le toucher).</li>
@@ -44,6 +55,7 @@ ${FIGPC.filtration('eau boueuse', 'liquide filtré')}
 
 <h3>3. Certains mélanges peuvent être dangereux</h3>
 <p><b>Activité :</b> Jules verse un détartrant dans la cuvette des toilettes où il y a déjà de l’eau de Javel. Aussitôt, il sent une très forte odeur de chlore, se met à tousser et doit consulter son médecin.</p>
+${FIGPC.photo('ch3-etiquettes', 'Étiquettes de l’eau de Javel et du détartrant')}
 <div class="def"><p><b>Transformation chimique :</b> transformation se produisant dans un mélange et donnant lieu à l’apparition d’un produit qui n’était pas présent au départ.</p></div>
 <p>En mélangeant l’eau de Javel et le détartrant, un <b>gaz dangereux</b> qui n’était pas là au départ est apparu : il y a eu une transformation chimique. L’étiquette de l’eau de Javel le dit : ne pas utiliser en combinaison avec d’autres produits, peut libérer des gaz dangereux (chlore).</p>
 <div class="attention"><p><b>Il ne faut jamais mélanger des produits ménagers.</b> On lit les pictogrammes de l’étiquette, on porte des gants et des lunettes, et on aère la pièce.</p></div>
@@ -90,15 +102,15 @@ ${FIGPC.filtration('eau boueuse', 'liquide filtré')}
     ['Sur un schéma, comment dessine-t-on la surface d’un liquide ?', 'Plane et horizontale', ['Penchée', 'Arrondie vers le haut', 'On ne la dessine pas'], ''],
     ['Avec quoi réalise-t-on un schéma d’expérience ?', 'Un crayon à papier et une règle', ['Un stylo bleu', 'Des feutres de couleur', 'Un stylo rouge'], ''],
     ['Comment doivent être les traits de légende d’un schéma ?', 'Ils s’arrêtent tous au même niveau', ['Ils se croisent', 'Ils sont tracés à main levée', 'Ils sont en couleur'], 'Et on écrit les noms sans article : « entonnoir », pas « un entonnoir ».'],
-    [FIGPC.tubes() + '<h3>On a mélangé six solides avec de l’eau. Quels sont les mélanges homogènes ?</h3>', 'Sucre, sel et sulfate de cuivre', ['Aluminium, café et craie', 'Tous les six', 'Seulement le sulfate de cuivre'], 'On n’y distingue pas les constituants. Le sulfate de cuivre colore l’eau en bleu mais le mélange reste homogène.'],
-    [FIGPC.tubes() + '<h3>Pourquoi le mélange eau + craie est-il hétérogène ?</h3>', 'On distingue la craie au fond du tube', ['L’eau est devenue bleue', 'La craie s’est dissoute', 'Le tube est en verre'], ''],
+    [FIGPC.photo('ch3-ex1', 'Six tubes : aluminium, café, sucre, sel, craie, sulfate de cuivre', 460) + '<h3>On a mélangé six solides avec de l’eau. Quels sont les mélanges homogènes ?</h3>', 'Sucre, sel et sulfate de cuivre', ['Aluminium, café et craie', 'Tous les six', 'Seulement le sulfate de cuivre'], 'On n’y distingue pas les constituants. Le sulfate de cuivre colore l’eau en bleu mais le mélange reste homogène.'],
+    [FIGPC.photo('ch3-ex1', 'Six tubes : aluminium, café, sucre, sel, craie, sulfate de cuivre', 460) + '<h3>Pourquoi le mélange eau + craie est-il hétérogène ?</h3>', 'On distingue la craie au fond du tube', ['L’eau est devenue bleue', 'La craie s’est dissoute', 'Le tube est en verre'], ''],
     ['Qu’est-ce qu’une transformation chimique ?', 'Une transformation qui fait apparaître un produit qui n’était pas présent au départ', ['Un solide qui se dissout', 'Un liquide qui s’évapore', 'Un mélange qu’on filtre'], ''],
     ['Jules mélange de l’eau de Javel et un détartrant. Que se passe-t-il ?', 'Un gaz dangereux apparaît', ['Rien du tout', 'Le mélange nettoie deux fois mieux, sans danger', 'Le mélange gèle'], 'C’est une transformation chimique : le gaz n’était pas là au départ.'],
     ['Quelle règle faut-il retenir pour les produits ménagers ?', 'Ne jamais les mélanger', ['Les mélanger pour mieux nettoyer', 'Les mélanger seulement à l’eau chaude', 'Les sentir avant de les utiliser'], ''],
     ['De l’eau boueuse est…', 'un mélange hétérogène, trouble', ['un mélange homogène', 'une solution limpide', 'un solide dissous'], 'La terre est en suspension dans l’eau.'],
   ],
   exercices: [
-    { t: 'Mélange homogène ou hétérogène ? (exercice 1)', e: '<p>On a mélangé différents solides avec de l’eau.</p>' + FIGPC.tubes() + '<p>1) Quels sont les mélanges homogènes ? Justifier.<br>2) Quels sont les mélanges hétérogènes ? Justifier.</p>',
+    { t: 'Mélange homogène ou hétérogène ? (exercice 1)', e: '<p>On a mélangé différents solides avec de l’eau.</p>' + FIGPC.photo('ch3-ex1', 'Six tubes : aluminium, café, sucre, sel, craie, sulfate de cuivre', 460) + '<p>1) Quels sont les mélanges homogènes ? Justifier.<br>2) Quels sont les mélanges hétérogènes ? Justifier.</p>',
       c: '<p>1) Les mélanges avec le <b>sucre</b>, le <b>sel</b> et le <b>sulfate de cuivre</b> sont homogènes : on ne distingue pas les différents constituants à l’œil nu (ces solides se sont dissous).</p><p>2) Les mélanges avec l’<b>aluminium</b>, le <b>café</b> et la <b>craie</b> sont hétérogènes : on distingue un dépôt solide au fond du tube.</p>' },
     { t: 'Les boissons du goûter', e: '<p>Classe ces boissons en deux colonnes, « mélange homogène » et « mélange hétérogène », puis justifie pour deux d’entre elles : sirop de menthe à l’eau, jus d’orange avec pulpe, eau sucrée, chocolat chaud avec de la poudre au fond de la tasse, thé sans les feuilles, eau pétillante avec ses bulles.</p>',
       c: '<p><b>Homogènes :</b> sirop de menthe à l’eau, eau sucrée, thé sans les feuilles. On ne distingue pas les constituants à l’œil nu.</p><p><b>Hétérogènes :</b> jus d’orange avec pulpe (on voit la pulpe), chocolat avec de la poudre au fond (on voit la poudre), eau pétillante (on voit les bulles de gaz).</p>' },
@@ -106,7 +118,7 @@ ${FIGPC.filtration('eau boueuse', 'liquide filtré')}
       c: '<p>1) a) Mettre le mélange dans un <b>bécher</b>, ajouter de l’eau et agiter avec un <b>agitateur</b> : le sel se dissout, pas le sable.<br>b) Placer un <b>filtre</b> dans un <b>entonnoir</b> posé sur un <b>erlenmeyer</b>.<br>c) Verser le mélange sur le filtre : le <b>sable</b> est retenu dans le filtre, l’eau salée s’écoule dans l’erlenmeyer.<br>d) Chauffer l’eau salée dans un bécher pour faire <b>évaporer</b> l’eau.<br>e) Quand toute l’eau s’est évaporée, récupérer le <b>sel</b> au fond du bécher.</p><p>2)</p>' + FIGPC.filtration('eau + sable', 'eau salée') },
     { t: 'Quelle technique ?', e: '<p>Indique la technique la plus adaptée (décantation, filtration ou évaporation) :</p><p>1) retirer le marc d’un café ;<br>2) récupérer le sucre d’une eau sucrée ;<br>3) laisser la terre d’une eau boueuse tomber au fond d’un seau ;<br>4) récupérer le sel de l’eau de mer ;<br>5) retirer des grains de sable d’une eau.</p>',
       c: '<p>1) <b>Filtration</b> (le filtre retient le marc).<br>2) <b>Évaporation</b> (le sucre est dissous).<br>3) <b>Décantation</b>.<br>4) <b>Évaporation</b>, comme dans les marais salants.<br>5) <b>Filtration</b> (ou décantation si on a le temps).</p>' },
-    { t: 'Certains mélanges peuvent-ils être dangereux ? (activité n°3)', e: '<p>Jules utilise souvent l’eau de Javel pour désinfecter. Hier, pour retirer le tartre de la cuvette des toilettes, il y a également versé un produit détartrant. Aussitôt, il a senti une très forte odeur de chlore. Il s’est mis à tousser et a fini par consulter son médecin.</p><p>Sur l’étiquette de l’eau de Javel : pictogrammes « corrosif » et « dangereux pour l’environnement », et la phrase « Ne pas utiliser en combinaison avec d’autres produits. Peut libérer des gaz dangereux (chlore). » Sur l’étiquette du détartrant (acide chlorhydrique) : pictogrammes « corrosif » et point d’exclamation.</p><p>1) Donne la signification des pictogrammes.<br>2) Comment se protéger quand on utilise ces produits ?<br>3) Pourquoi peut-on dire qu’il y a une transformation chimique lorsqu’on mélange ces liquides ?<br>4) Explique pourquoi il ne faut pas réaliser de mélanges de produits ménagers.</p>',
+    { t: 'Certains mélanges peuvent-ils être dangereux ? (activité n°3)', e: '<p>Jules utilise souvent l’eau de Javel pour désinfecter. Hier, pour retirer le tartre de la cuvette des toilettes, il y a également versé un produit détartrant. Aussitôt, il a senti une très forte odeur de chlore. Il s’est mis à tousser et a fini par consulter son médecin.</p>' + FIGPC.photo('ch3-etiquettes', 'Étiquettes de l’eau de Javel et du détartrant') + '<p>Sur l’étiquette de l’eau de Javel : pictogrammes « corrosif » et « dangereux pour l’environnement », et la phrase « Ne pas utiliser en combinaison avec d’autres produits. Peut libérer des gaz dangereux (chlore). » Sur l’étiquette du détartrant (acide chlorhydrique) : pictogrammes « corrosif » et point d’exclamation.</p><p>1) Donne la signification des pictogrammes.<br>2) Comment se protéger quand on utilise ces produits ?<br>3) Pourquoi peut-on dire qu’il y a une transformation chimique lorsqu’on mélange ces liquides ?<br>4) Explique pourquoi il ne faut pas réaliser de mélanges de produits ménagers.</p>',
       c: '<p>1) Corrosif : <b>ça ronge</b>. Dangereux pour l’environnement : <b>ça pollue</b>. Point d’exclamation : produit irritant, <b>ça irrite</b>.</p><p>2) On porte des <b>gants</b> et des <b>lunettes</b>, on aère la pièce et on ne respire pas le produit.</p><p>3) Un <b>gaz</b> (à l’odeur de chlore) est apparu alors qu’il n’était pas présent au départ : c’est la définition d’une transformation chimique.</p><p>4) Le mélange de produits ménagers peut provoquer une transformation chimique et faire apparaître un <b>produit dangereux</b> pour la santé.</p><p class="compteur">Correction proposée par le site : compare-la avec celle faite en classe.</p>' },
   ],
 };

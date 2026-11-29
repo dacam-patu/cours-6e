@@ -5,13 +5,15 @@ PC.chapitres.ch1 = {
   cours: `
 <h3>1. Le matériel de chimie</h3>
 <p>En chimie, chaque objet a un <b>nom</b> et un <b>schéma</b> : un dessin simplifié, tracé au crayon à papier et à la règle. Il faut savoir reconnaître, nommer et schématiser le matériel.</p>
+<p class="compteur">Sur chaque carte : à gauche le schéma, à droite la photo.</p>
 <p><b>La verrerie courante</b></p>
-${FIGPC.materiel(['tube', 'becher', 'verrePied', 'ballonRond', 'ballonPlat', 'erlenmeyer', 'cristallisoir', 'ampoule', 'coupelle', 'entonnoir'])}
+${FIGPC.photos(['tube', 'becher', 'verrePied', 'ballonRond', 'ballonPlat', 'erlenmeyer', 'cristallisoir', 'ampoule', 'coupelle', 'entonnoir'])}
+${FIGPC.photos(['potence', 'agitateur', 'spatule', 'pince'])}
 <p><b>Le petit matériel :</b> une <b>potence</b> (elle tient le matériel en hauteur), un <b>agitateur</b> (pour mélanger), une <b>spatule</b> (pour prélever un solide en poudre), une <b>pince en bois</b> (pour tenir un tube à essais que l’on chauffe).</p>
 <div class="retenir"><p><b>Pour mesurer une masse :</b> une <b>balance électronique</b>.</p>
 <p><b>Pour mesurer des volumes :</b> une <b>éprouvette graduée</b>, une <b>fiole jaugée</b>, une <b>pipette</b>.</p>
 <p><b>Pour chauffer :</b> un <b>chauffe-ballon</b>, un <b>bec électrique</b>.</p></div>
-${FIGPC.materiel(['eprouvette', 'fiole', 'pipette'])}
+${FIGPC.photos(['balance', 'eprouvette', 'fiole', 'pipette', 'chauffeBallon', 'bec'])}
 <div class="astuce"><p><b>Pour ne pas confondre :</b> le bécher a des bords droits, l’erlenmeyer est en forme de cône, le ballon est rond. La fiole jaugée a un long col avec un seul trait (le trait de jauge) ; l’éprouvette graduée a beaucoup de traits (les graduations).</p></div>
 
 <h3>2. La sécurité en chimie</h3>
@@ -33,8 +35,7 @@ ${FIGPC.materiel(['eprouvette', 'fiole', 'pipette'])}
 </ul></div>
 <p><b>b) Les symboles de danger</b></p>
 <div class="retenir"><p>Les produits <b>chimiques</b> et produits <b>ménagers</b> présentent parfois des risques pour la santé et notre environnement. Sur les flacons sont présentés des <b>pictogrammes</b> qui permettent d’identifier le <b>danger</b> et de prendre des <b>précautions</b>.</p></div>
-${FIGPC.pictos()}
-<p class="compteur">Les dessins ci-dessus sont simplifiés : sur les vrais flacons, le symbole est noir dans un losange rouge, comme sur ta fiche.</p>`,
+${FIGPC.pictos()}`,
   memo: [
     'Verrerie à reconnaître et à schématiser : tube à essais, bécher, verre à pied, ballon à fond rond, ballon à fond plat, erlenmeyer, cristallisoir, ampoule à décanter, coupelle, entonnoir avec filtre.',
     'Petit matériel : potence, agitateur, spatule, pince en bois.',

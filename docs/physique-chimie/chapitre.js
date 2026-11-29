@@ -149,4 +149,15 @@
       el('nav', { class: 'ancres' }, ...sections.map((s) => el('a', { href: '#' + s.noeud.id }, s.nav))),
       ...sections.map((s) => s.noeud)));
   document.title = titre + ' – Physique-Chimie 6e';
+
+  // Schémas interactifs (ex. test de conductivité) : un bouton place l'objet, la lampe réagit.
+  racine.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.anim [data-on]');
+    if (!b) return;
+    const a = b.closest('.anim');
+    a.dataset.etat = b.dataset.on === '1' ? 'on' : 'off';
+    a.querySelectorAll('[data-on]').forEach((x) => x.classList.toggle('actif', x === b));
+    a.querySelector('.echantillon').classList.add('pose');
+    a.querySelector('.resultat').innerHTML = b.dataset.msg;
+  });
 })();
