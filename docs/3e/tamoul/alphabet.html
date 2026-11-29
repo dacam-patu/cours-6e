@@ -40,14 +40,14 @@
 
   <section id="voyelles">
     <h2>Les 12 voyelles <span class="ta">உயிர் எழுத்துக்கள்</span></h2>
-    <p>On les appelle <i>uyir eḻuttu</i>, « lettres de vie ». Cinq sont courtes, sept sont longues (ā, ī, ū, ē, ai, ō, au). <span class="compteur">🔊 Touche une lettre pour l’entendre (si l’appareil a une voix tamoule).</span></p>
+    <p>On les appelle <i>uyir eḻuttu</i>, « lettres de vie ». Cinq sont courtes, sept sont longues (ā, ī, ū, ē, ai, ō, au). <span class="compteur">🔊 Touche une lettre pour l’entendre.</span></p>
     <div class="lettres" id="zone-voyelles"></div>
     <div class="retenir"><p>Le trait sur une voyelle (ā, ī, ū, ē, ō) veut dire qu’elle est <b>longue</b> : on la tient deux fois plus longtemps. En tamoul, la longueur change le sens du mot.</p></div>
   </section>
 
   <section id="consonnes">
     <h2>Les 18 consonnes <span class="ta">மெய் எழுத்துக்கள்</span></h2>
-    <p>On les appelle <i>mey eḻuttu</i>, « lettres du corps ». Le petit point au-dessus (<span class="ta">புள்ளி</span>, <i>puḷḷi</i>) indique que la consonne est seule, sans voyelle.</p>
+    <p>On les appelle <i>mey eḻuttu</i>, « lettres du corps ». Le petit point au-dessus (<span class="ta">புள்ளி</span>, <i>puḷḷi</i>) indique que la consonne est seule, sans voyelle. <span class="compteur">🔊 À l’écoute, chaque consonne est dite avec un petit « i » devant, comme on la récite : ik, ing, ich…</span></p>
     <div class="lettres" id="zone-consonnes"></div>
     <div class="astuce"><p><b>Trois familles</b> de six consonnes : les <b>dures</b> (<span class="ta">க் ச் ட் த் ப் ற்</span>), les <b>douces</b> ou nasales (<span class="ta">ங் ஞ் ண் ந் ம் ன்</span>) et les <b>moyennes</b> (<span class="ta">ய் ர் ல் வ் ழ் ள்</span>).</p></div>
     <h3>La lettre spéciale <span class="ta">ஆய்த எழுத்து</span></h3>
@@ -92,13 +92,23 @@
   const PULLI = '்';
   const $ = (id) => document.getElementById(id);
 
-  // Prononciation par la voix tamoule de l'appareil, si elle existe.
-  function dire(texte) {
+  // Prononciation : un fichier audio par lettre (sons/<codes de la lettre>.mp3).
+  // Si le fichier manque, on essaie la voix tamoule de l'appareil.
+  let lecteur = null;
+  function voix(texte) {
     if (!window.speechSynthesis) return;
     const u = new SpeechSynthesisUtterance(texte);
     u.lang = 'ta-IN'; u.rate = 0.7;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
+  }
+  function dire(lettre) {
+    const fichier = 'sons/' + [...lettre].map((c) => c.codePointAt(0).toString(16).padStart(4, '0')).join('-') + '.mp3';
+    if (lecteur) lecteur.pause();
+    lecteur = new Audio(fichier);
+    lecteur.addEventListener('error', () => voix(lettre));
+    const p = lecteur.play();
+    if (p && p.catch) p.catch(() => {});
   }
   document.addEventListener('click', (ev) => { const e = ev.target.closest('[data-dire]'); if (e) dire(e.dataset.dire); });
 
