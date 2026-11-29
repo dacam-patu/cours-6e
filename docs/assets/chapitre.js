@@ -7,8 +7,9 @@
   const C = window.Cours6e, P = window.LECONS || window.PC;
   const CLE = document.body.dataset.matiere || 'physique-chimie', NOM = document.body.dataset.nom || 'Physique-Chimie';
   const profil = C.profil() || 'alexandre';
-  const apercu = profil === 'parent'; // le parent voit la progression d'Alexandre ; ses réponses ne la modifient pas
-  const etat = Object.assign({ q: {}, comp: {} }, C.donnees(CLE, 'alexandre') || {});
+  const apercu = profil === 'parent'; // le parent voit la progression de l'élève ; ses réponses ne la modifient pas
+  const eleve = apercu ? (document.body.dataset.eleve || 'alexandre') : profil; // <body data-eleve="devan"> pour une leçon de 3e
+  const etat = Object.assign({ q: {}, comp: {} }, C.donnees(CLE, eleve) || {});
   const chs = document.body.dataset.ch.split(',');
   const racine = document.getElementById('page');
 
@@ -147,7 +148,7 @@
     el('div', { class: 'barre' }, el('a', { href: '../index.html#/matiere/' + CLE }, '← ' + NOM), el('span', {}, '👤 ' + C.PROFILS[profil])),
     el('header', { class: 'entete' }, el('small', {}, NOM.toUpperCase() + ' • 6e'), el('h1', {}, titre), el('p', {}, sousTitre)),
     el('main', {},
-      apercu && el('p', { class: 'apercu' }, 'Mode parent : vos réponses ne modifient pas la progression d’Alexandre (questions à revoir, compétences cochées).'),
+      apercu && el('p', { class: 'apercu' }, 'Mode parent : vos réponses ne modifient pas la progression ' + (/^[aeiouy]/i.test(C.PROFILS[eleve]) ? 'd’' : 'de ') + C.PROFILS[eleve] + ' (questions à revoir, compétences cochées).'),
       el('nav', { class: 'ancres' }, ...sections.map((s) => el('a', { href: '#' + s.noeud.id }, s.nav))),
       ...sections.map((s) => s.noeud)));
   document.title = titre + ' – ' + NOM + ' 6e';

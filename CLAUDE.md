@@ -1,13 +1,20 @@
 # Cours 6e
 
-Site statique de révision (synthèses de cours, QCM, exercices) pour Alexandre, élève de 6e. Pas de build, pas de serveur : tout le site est dans `docs/` (HTML/CSS/JS simples), utilisé surtout sur iPad.
+Site statique de révision (synthèses de cours, QCM, exercices) pour deux frères : Alexandre (6e) et Dévan (3e A). Pas de build, pas de serveur : tout le site est dans `docs/` (HTML/CSS/JS simples), utilisé surtout sur iPad.
 
 ## Structure
 
 - `docs/index.html` + `docs/assets/app.js` + `style.css` : accueil (choix du profil, matières, liste des leçons, suivi parent).
-- `docs/cours.js` : sommaire — matières et leçons. **Toute nouvelle leçon doit y être déclarée.**
+- `docs/cours.js` : sommaire — `COURS.classes` (6e pour le profil `alexandre`, 3e A pour le profil `devan`), chacune avec ses matières et ses leçons. **Toute nouvelle leçon doit y être déclarée.**
 - `docs/assets/commun.js` : profil courant, notes et données par profil (localStorage, propre à chaque appareil).
 - `docs/<matiere>/…` : les leçons de la matière.
+
+## Deux classes
+
+- Profils (`commun.js`) : `alexandre` (6e), `devan` (3e A), `parent` (voit les deux classes, choix mémorisé, suivi de chaque enfant). Un élève ne voit que les matières de sa classe.
+- Les matières de 6e sont dans `docs/<matiere>/`. Celles de 3e sont dans `docs/3e/<matiere>/`, avec dans `cours.js` un `id` préfixé (`3e-mathematiques`) et un `dossier` (`3e/mathematiques`).
+- Leçon de 3e avec le moteur commun : chemins en `../../assets/…`, et `<body data-ch="…" data-matiere="3e-…" data-nom="…" data-eleve="devan">`. Le lien « retour » de `assets/chapitre.js` pointe vers `../index.html` : à adapter (`../../index.html`) quand la première leçon de 3e sera créée. Les leçons autonomes (`commun.js` avec `data-lecon`) gèrent déjà le dossier `3e/`.
+- La liste des matières de 3e est une liste standard, à ajuster avec l'emploi du temps réel de Dévan.
 
 ## Parcours de maths (`docs/mathematiques/parcours/`)
 

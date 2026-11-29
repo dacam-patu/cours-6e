@@ -4,7 +4,7 @@
   const C = window.Cours6e, P = window.PARCOURS, CLE = 'parcours-maths';
   const profil = C.profil() || 'alexandre';
   const apercu = profil === 'parent'; // le parent voit la progression d'Alexandre, sans rien enregistrer
-  const etat = Object.assign({ q: {}, jours: {}, comp: {} }, C.donnees(CLE, 'alexandre') || {});
+  const etat = Object.assign({ q: {}, jours: {}, comp: {} }, C.donnees(CLE, apercu ? 'alexandre' : profil) || {});
   const params = new URLSearchParams(location.search);
   const racine = document.getElementById('page');
 

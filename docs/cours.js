@@ -1,7 +1,11 @@
-// Sommaire du site : la liste des matières et de leurs leçons.
+// Sommaire du site : les classes, leurs matières et leurs leçons.
+// Une classe = { id, nom, eleve (profil de commun.js), matieres }. Une matière peut avoir un "dossier" différent de son id (classe de 3e).
 // Pour ajouter une leçon : déposer le fichier HTML dans le dossier de la matière,
 // puis ajouter une ligne dans "lecons" (fichier = nom du fichier dans ce dossier).
 window.COURS = {
+  classes: [
+  {
+  id: '6e', nom: '6e', eleve: 'alexandre',
   matieres: [
     { id: 'allemand', nom: 'Allemand LV1', couleur: '#b8974f', icone: '🇩🇪', lecons: [] },
     {
@@ -76,5 +80,24 @@ window.COURS = {
         { fichier: 'revision.html', titre: 'Révision générale', description: 'Un QCM de 20 questions mélangées sur toutes les leçons, et les fiches mémo.' },
       ],
     },
+  ],
+  },
+  {
+  // Classe de Dévan. Les leçons se rangent dans docs/3e/<matiere>/ (id préfixé par "3e-").
+  id: '3e', nom: '3e A', eleve: 'devan',
+  matieres: [
+    { id: '3e-francais', dossier: '3e/francais', nom: 'Français', couleur: '#b8123a', icone: '📖', lecons: [] },
+    { id: '3e-mathematiques', dossier: '3e/mathematiques', nom: 'Mathématiques', couleur: '#e02045', icone: '📐', lecons: [] },
+    { id: '3e-histoire-geographie', dossier: '3e/histoire-geographie', nom: 'Histoire-Géographie-EMC', couleur: '#e9825c', icone: '🌍', lecons: [] },
+    { id: '3e-anglais', dossier: '3e/anglais', nom: 'Anglais', couleur: '#e07b39', icone: '🇬🇧', lecons: [] },
+    { id: '3e-allemand', dossier: '3e/allemand', nom: 'Allemand', couleur: '#b8974f', icone: '🇩🇪', lecons: [] },
+    { id: '3e-physique-chimie', dossier: '3e/physique-chimie', nom: 'Physique-Chimie', couleur: '#3fb5a3', icone: '⚗️', lecons: [] },
+    { id: '3e-svt', dossier: '3e/svt', nom: 'Sciences Vie & Terre', couleur: '#3aa655', icone: '🌱', lecons: [] },
+    { id: '3e-technologie', dossier: '3e/technologie', nom: 'Technologie', couleur: '#5b6ee1', icone: '⚙️', lecons: [] },
+    { id: '3e-arts-plastiques', dossier: '3e/arts-plastiques', nom: 'Arts plastiques', couleur: '#d9482b', icone: '🎨', lecons: [] },
+    { id: '3e-education-musicale', dossier: '3e/education-musicale', nom: 'Éducation musicale', couleur: '#e0526a', icone: '🎵', lecons: [] },
+    { id: '3e-brevet', dossier: '3e/brevet', nom: 'Objectif brevet', couleur: '#1f4e9c', icone: '🏆', lecons: [] },
+  ],
+  },
   ],
 };

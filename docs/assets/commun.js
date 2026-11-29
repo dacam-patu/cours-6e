@@ -2,7 +2,7 @@
 // Tout est enregistré dans le navigateur de l'appareil (localStorage).
 (function () {
   const CLE = 'cours6e';
-  const PROFILS = { alexandre: 'Alexandre', parent: 'Parent' };
+  const PROFILS = { alexandre: 'Alexandre', devan: 'Dévan', parent: 'Parent' };
   const estLecon = document.currentScript && document.currentScript.dataset.lecon !== undefined;
 
   function lire() {
@@ -72,7 +72,10 @@
 
   // Dans une leçon : barre de retour vers la matière.
   if (estLecon) {
-    const matiere = idLeconCourante().split('/')[0];
+    // Leçon de 3e : rangée dans docs/3e/<matiere>/, donc un niveau plus bas et un id de matière préfixé.
+    const seg = location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+    const en3e = seg[seg.length - 3] === '3e';
+    const matiere = (en3e ? '3e-' : '') + idLeconCourante().split('/')[0];
     const style = document.createElement('style');
     style.textContent =
       '.c6-barre{display:flex;justify-content:space-between;align-items:center;gap:12px;' +
@@ -82,7 +85,7 @@
     const barre = document.createElement('div');
     barre.className = 'c6-barre';
     const lien = document.createElement('a');
-    lien.href = '../index.html#/matiere/' + matiere;
+    lien.href = (en3e ? '../../' : '../') + 'index.html#/matiere/' + matiere;
     lien.textContent = '← Retour aux leçons';
     const qui = document.createElement('span');
     qui.textContent = '👤 ' + (PROFILS[api.profil()] || PROFILS.alexandre);
