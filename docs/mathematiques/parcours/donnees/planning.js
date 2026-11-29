@@ -1,0 +1,36 @@
+// Planning du parcours : une séance par jour jusqu'au devoir.
+// type : decouverte (rappel + cours + QCM + exercices A), consolidation (mémo + QCM + exercices B),
+//        test (QCM général), devoir (devoir blanc sur papier), leger (mémos + QCM flash).
+window.PARCOURS = {
+  dateDevoir: '2026-12-15',
+  ordre: ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6a', 'ch6b', 'ch6c'],
+  chapitres: {},
+  devoirs: {},
+  planning: [
+    { j: 1, date: '2026-11-29', type: 'decouverte', chapitres: ['ch1'], titre: 'Nombres entiers et décimaux', duree: '30 à 40 min' },
+    { j: 2, date: '2026-11-30', type: 'decouverte', chapitres: ['ch2'], titre: 'Introduction à la géométrie', duree: '30 min' },
+    { j: 3, date: '2026-12-01', type: 'decouverte', chapitres: ['ch3'], titre: 'Proportionnalité', duree: '30 min' },
+    { j: 4, date: '2026-12-02', type: 'decouverte', chapitres: ['ch4'], titre: 'Cercle', duree: '30 min' },
+    { j: 5, date: '2026-12-03', type: 'decouverte', chapitres: ['ch5'], titre: 'Angles', duree: '30 min' },
+    { j: 6, date: '2026-12-04', type: 'decouverte', chapitres: ['ch6a'], titre: 'Triangles', duree: '30 min' },
+    { j: 7, date: '2026-12-05', type: 'decouverte', chapitres: ['ch6b'], titre: 'Quadrilatères', duree: '30 à 45 min' },
+    { j: 8, date: '2026-12-06', type: 'decouverte', chapitres: ['ch6c'], titre: 'Droites particulières du triangle', duree: '30 à 45 min' },
+    { j: 9, date: '2026-12-07', type: 'consolidation', chapitres: ['ch1'], titre: 'Consolidation : nombres entiers et décimaux', duree: '30 min' },
+    { j: 10, date: '2026-12-08', type: 'consolidation', chapitres: ['ch3'], titre: 'Consolidation : proportionnalité', duree: '30 min' },
+    { j: 11, date: '2026-12-09', type: 'consolidation', chapitres: ['ch2', 'ch4'], titre: 'Consolidation : géométrie et cercle', duree: '30 min' },
+    { j: 12, date: '2026-12-10', type: 'consolidation', chapitres: ['ch5', 'ch6a', 'ch6b', 'ch6c'], titre: 'Consolidation : angles et polygones', duree: '30 min' },
+    { j: 13, date: '2026-12-11', type: 'test', chapitres: [], titre: 'Test général des six chapitres', duree: '30 min' },
+    { j: 14, date: '2026-12-12', type: 'devoir', devoir: 'ds1', chapitres: [], titre: 'Devoir surveillé blanc n°1', duree: '55 min + correction' },
+    { j: 15, date: '2026-12-13', type: 'devoir', devoir: 'ds2', remediation: true, chapitres: [], titre: 'Remédiation et devoir blanc n°2', duree: '60 min' },
+    { j: 16, date: '2026-12-14', type: 'leger', chapitres: [], titre: 'Révision légère et mémorisation', duree: '20 min' },
+  ],
+  conseils: [
+    'Prépare ce soir ton matériel : règle, équerre, compas, rapporteur, crayon bien taillé, gomme, stylos.',
+    'Couche-toi tôt : on mémorise en dormant, et un cerveau reposé calcule mieux.',
+    'Pendant le devoir, lis tout le sujet d’abord et commence par les exercices que tu sais faire.',
+    'Souligne les mots importants de chaque consigne (croissant, décroissant, justifier, coder…).',
+    'En géométrie, laisse tes traits de construction et code la figure (angles droits, longueurs égales).',
+    'Écris une phrase réponse avec l’unité dans chaque problème.',
+    'Garde 5 minutes à la fin pour relire tes calculs et vérifier que tu as répondu à toutes les questions.',
+  ],
+};

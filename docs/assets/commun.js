@@ -39,9 +39,33 @@
       d.scores[profil][id] = s;
       ecrire(d);
     },
+    // Fixe directement une progression (ex. 5 séances faites sur 16).
+    definirScore(idLecon, note, sur) {
+      const d = lire();
+      const profil = d.profil || 'alexandre';
+      d.scores = d.scores || {};
+      d.scores[profil] = d.scores[profil] || {};
+      d.scores[profil][idLecon] = { essais: note, meilleur: note, dernier: note, sur, date: new Date().toISOString() };
+      ecrire(d);
+    },
     effacerScores(profil) {
       const d = lire();
-      if (d.scores) { delete d.scores[profil]; ecrire(d); }
+      if (d.scores) { delete d.scores[profil]; }
+      if (d.donnees) { delete d.donnees[profil]; }
+      ecrire(d);
+    },
+    // Données libres d'un module (ex. le parcours de maths), rangées par profil.
+    donnees(cle, profil) {
+      const d = lire();
+      return ((d.donnees || {})[profil || d.profil || 'alexandre'] || {})[cle] || null;
+    },
+    sauver(cle, valeur) {
+      const d = lire();
+      const profil = d.profil || 'alexandre';
+      d.donnees = d.donnees || {};
+      d.donnees[profil] = d.donnees[profil] || {};
+      d.donnees[profil][cle] = valeur;
+      ecrire(d);
     },
   };
   window.Cours6e = api;

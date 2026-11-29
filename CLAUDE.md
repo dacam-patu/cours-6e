@@ -6,13 +6,26 @@ Site statique de révision (synthèses de cours, QCM, exercices) pour Alexandre,
 
 - `docs/index.html` + `docs/assets/app.js` + `style.css` : accueil (choix du profil, matières, liste des leçons, suivi parent).
 - `docs/cours.js` : sommaire — matières et leçons. **Toute nouvelle leçon doit y être déclarée.**
-- `docs/assets/commun.js` : profil courant et notes (localStorage, propre à chaque appareil), barre « Retour » des leçons.
-- `docs/<matiere>/<lecon>.html` : une leçon = un fichier HTML autonome (cours, QCM, exercices sur papier + corrections, bilan). Modèle : `docs/mathematiques/revision-jour01-nombres-entiers-decimaux.html`.
+- `docs/assets/commun.js` : profil courant, notes et données par profil (localStorage, propre à chaque appareil).
+- `docs/<matiere>/…` : les leçons de la matière.
 
-## Ajouter une leçon
+## Parcours de maths (`docs/mathematiques/parcours/`)
 
-1. Déposer le fichier dans `docs/<matiere>/` (nom sans accent ni espace).
-2. Y inclure avant son script : `<script src="../assets/commun.js" data-lecon></script>`.
+Parcours quotidien du 29/11 au 14/12/2026 vers le devoir du 15 décembre (chapitres 1 à 6), avec répétition espacée.
+
+- `index.html` : tableau de bord. `seance.html?j=N` : séance du jour N. `parcours.js` : moteur. `figures.js` : figures SVG (`FIG.nom`).
+- `donnees/planning.js` : les 16 jours et leur type (`decouverte`, `consolidation`, `test`, `devoir`, `leger`).
+- `donnees/ch*.js` : un fichier par chapitre — `cours`, `memo`, `competences`, `questions`, `exercicesA` (découverte), `exercicesB` (consolidation).
+- `donnees/devoirs.js` : les deux devoirs blancs avec barème sur 20.
+- Notations dans les textes : `7//10` = fraction, `{ABC}` = angle avec chapeau. Pas d'espace dans un numérateur (`17635//1000`).
+- Les questions sont identifiées par leur position : **ajouter les nouvelles à la fin** de la liste, ne pas réordonner.
+- Le contenu suit le vocabulaire et les notations du professeur. Ses PDF sont dans `docs/mathematiques/Chap N/` et ne sont **jamais** commités (`*.pdf` dans `.gitignore`, dépôt public).
+- Tester un autre jour : `index.html?date=2026-12-05`. Profil Parent = aperçu de la progression d'Alexandre, sans enregistrement.
+
+## Ajouter une leçon autonome (autres matières)
+
+1. Déposer le fichier HTML dans `docs/<matiere>/` (nom sans accent ni espace).
+2. Y inclure avant son script : `<script src="../assets/commun.js" data-lecon></script>` (barre « Retour »).
 3. À la fin du QCM, appeler `Cours6e.enregistrerScore(note, sur)` pour que la note apparaisse sur l'accueil.
 4. Ajouter la leçon dans `docs/cours.js` (`fichier`, `titre`, `description`).
 

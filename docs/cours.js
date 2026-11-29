@@ -14,9 +14,9 @@ window.COURS = {
       id: 'mathematiques', nom: 'Mathématiques', couleur: '#e02045', icone: '📐',
       lecons: [
         {
-          fichier: 'revision-jour01-nombres-entiers-decimaux.html',
-          titre: 'Nombres entiers et décimaux',
-          description: 'Révision jour 1 / 16 — numération, fractions décimales, demi-droite graduée, comparaison.',
+          fichier: 'parcours/index.html',
+          titre: 'Parcours de révision — devoir du 15 décembre',
+          description: 'Chapitres 1 à 6 : une séance par jour du 29 novembre au 14 décembre (cours, QCM, exercices, devoirs blancs).',
         },
       ],
     },
