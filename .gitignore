@@ -1,3 +1,6 @@
 .claude/settings.local.json
 .DS_Store
 Thumbs.db
+
+# Documents du professeur : sources de travail, jamais publies sur le site public
+*.pdf
