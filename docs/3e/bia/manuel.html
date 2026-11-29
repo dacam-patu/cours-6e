@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Manuel du BIA – 3e</title>
+<link rel="stylesheet" href="../../mathematiques/parcours/parcours.css">
+<style>
+  .entete { background: #0b5e91; }
+  .chapitre { display: grid; grid-template-columns: 64px 1fr; gap: 6px 16px; align-items: start; }
+  .chapitre .num { grid-row: span 3; width: 64px; height: 64px; border-radius: 16px; background: #0b7fc2; color: #fff; display: grid; place-items: center; font-size: 30px; font-weight: 800; }
+  .chapitre.lu .num { background: #16836b; }
+  .chapitre h2 { margin: 0; font-size: 21px; }
+  .chapitre ol { margin: 4px 0; padding-left: 22px; }
+  .chapitre .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+  .chapitre .infos { color: #5b7088; font-size: 15px; }
+  label.case { display: inline-block; padding: 0; }
+  @media (max-width: 520px) { .chapitre { grid-template-columns: 1fr; } .chapitre .num { grid-row: auto; } }
+</style>
+</head>
+<body>
+<header class="entete">
+  <small>BIA • BREVET D’INITIATION AÉRONAUTIQUE</small>
+  <h1>Le manuel du BIA</h1>
+  <p>Manuel du CIRAS de Toulouse, édition 2021 (version 4.0) · 274 pages · 5 chapitres</p>
+</header>
+<main>
+  <section>
+    <h2>Comment lire le manuel</h2>
+    <p>Touche « Lire le chapitre » : il s’ouvre dans le lecteur de la tablette ou de l’ordinateur. Pour revenir ici, utilise la flèche « retour » du navigateur. Quand tu as fini un chapitre, coche « Je l’ai lu » : ta progression est gardée sur cet appareil.</p>
+    <p id="progression" class="bon"></p>
+    <progress id="barre" max="5" value="0"></progress>
+  </section>
+  <div id="chapitres"></div>
+  <section>
+    <h2>Le manuel complet</h2>
+    <p>Les 274 pages en un seul fichier, avec le préambule et le sommaire détaillé (14 Mo, plus long à ouvrir).</p>
+    <a class="bouton secondaire" href="manuel/manuel-bia-2021-complet.pdf">Ouvrir le manuel complet</a>
+    <p class="compteur">Manuel élaboré sous la direction du CIRAS de Toulouse, avec des formateurs de l’Éducation nationale, de l’association Un Morceau de Ciel Bleu, de l’ENAC et de l’armée de l’Air. Rédacteur principal : P. Le Bris.</p>
+  </section>
+</main>
+<script src="../../assets/commun.js" data-lecon></script>
+<script>
+(function () {
+  const C = window.Cours6e, CLE = 'bia-manuel';
+  const CHAPITRES = [
+    { n: 1, titre: 'Étude des aéronefs et des engins spatiaux', pages: '13 à 72', nb: 60, mo: 3.9,
+      parties: ['Les familles d’aéronefs', 'Les cellules', 'Les GMP (groupes motopropulseurs)', 'Les instruments de bord'] },
+    { n: 2, titre: 'Aérodynamique, aérostatique et principes du vol', pages: '73 à 116', nb: 44, mo: 2.7,
+      parties: ['Aérodynamique', 'Étude du vol stabilisé', 'Aérostation et vol spatial'] },
+    { n: 3, titre: 'Météorologie et aérologie', pages: '117 à 162', nb: 46, mo: 2.8,
+      parties: ['Température, pression et vents', 'Nuages et précipitations', 'Les phénomènes dangereux pour l’aéronautique', 'L’information météorologique'] },
+    { n: 4, titre: 'Navigation, réglementation, sécurité des vols', pages: '163 à 217', nb: 55, mo: 3.1,
+      parties: ['Réglementation et sécurité', 'Circulation aérienne', 'Principes de la navigation', 'Préparer son vol'] },
+    { n: 5, titre: 'Histoire et culture de l’aéronautique et du spatial', pages: '218 à 274', nb: 57, mo: 4.8,
+      parties: ['Les débuts', 'D’une guerre à l’autre', 'De 1945 à nos jours', 'La conquête de l’espace'] },
+  ];
+  const lus = C.donnees(CLE) || {};
+  const zone = document.getElementById('chapitres');
+
+  function maj() {
+    const n = CHAPITRES.filter((c) => lus[c.n]).length;
+    document.getElementById('barre').value = n;
+    document.getElementById('progression').textContent = n ? n + ' chapitre' + (n > 1 ? 's lus' : ' lu') + ' sur 5' : '';
+    zone.querySelectorAll('.chapitre').forEach((s) => s.classList.toggle('lu', !!lus[s.dataset.n]));
+  }
+
+  zone.innerHTML = CHAPITRES.map((c) => `
+    <section class="chapitre" data-n="${c.n}">
+      <div class="num">${c.n}</div>
+      <h2>${c.titre}</h2>
+      <div><ol>${c.parties.map((p) => `<li>${p}</li>`).join('')}</ol>
+        <p class="infos">Le chapitre se termine par le vocabulaire anglais. ${c.nb} pages · ${String(c.mo).replace('.', ',')} Mo</p></div>
+      <div class="actions">
+        <a class="bouton" href="manuel/chapitre-${c.n}.pdf">Lire le chapitre ${c.n}</a>
+        <label class="case"><input type="checkbox" data-n="${c.n}"${lus[c.n] ? ' checked' : ''}>Je l’ai lu</label>
+      </div>
+    </section>`).join('');
+
+  zone.addEventListener('change', (ev) => {
+    const c = ev.target.closest('input[data-n]');
+    if (!c) return;
+    lus[c.dataset.n] = c.checked;
+    C.sauver(CLE, lus);
+    C.definirScore('bia/manuel.html', CHAPITRES.filter((x) => lus[x.n]).length, CHAPITRES.length);
+    maj();
+  });
+  maj();
+})();
+</script>
+</body>
+</html>

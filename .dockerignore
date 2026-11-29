@@ -1,3 +1,4 @@
 .git
 **/*.pdf
 CLAUDE.md
+!docs/3e/bia/manuel/*.pdf
