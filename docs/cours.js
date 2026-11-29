@@ -91,7 +91,10 @@ window.COURS = {
     { id: '3e-histoire-geographie', dossier: '3e/histoire-geographie', nom: 'Histoire-Géographie-EMC', couleur: '#e9825c', icone: '🌍', lecons: [] },
     { id: '3e-anglais', dossier: '3e/anglais', nom: 'Anglais', couleur: '#e07b39', icone: '🇬🇧', lecons: [] },
     { id: '3e-allemand', dossier: '3e/allemand', nom: 'Allemand', couleur: '#b8974f', icone: '🇩🇪', lecons: [] },
-    { id: '3e-tamoul', dossier: '3e/tamoul', nom: 'Tamoul', couleur: '#c2185b', icone: '🪔', lecons: [] },
+    { id: '3e-tamoul', dossier: '3e/tamoul', nom: 'Tamoul', couleur: '#c2185b', icone: '🪔',
+      lecons: [
+        { fichier: 'alphabet.html', titre: 'L’alphabet tamoul', description: 'Les 12 voyelles, les 18 consonnes, le grand tableau des 216 lettres combinées, et un quiz pour les reconnaître.' },
+      ] },
     { id: '3e-physique-chimie', dossier: '3e/physique-chimie', nom: 'Physique-Chimie', couleur: '#3fb5a3', icone: '⚗️', lecons: [] },
     { id: '3e-svt', dossier: '3e/svt', nom: 'Sciences Vie & Terre', couleur: '#3aa655', icone: '🌱', lecons: [] },
     { id: '3e-technologie', dossier: '3e/technologie', nom: 'Technologie', couleur: '#5b6ee1', icone: '⚙️', lecons: [] },

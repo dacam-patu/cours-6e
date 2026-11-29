@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>L’alphabet tamoul – Tamoul 3e</title>
+<link rel="stylesheet" href="../../mathematiques/parcours/parcours.css">
+<style>
+  .entete { background: #8e1246; }
+  .ta { font-family: "Tamil Sangam MN", "Tamil MN", "Noto Sans Tamil", "Nirmala UI", "Latha", sans-serif; }
+  .lettres { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin: 12px 0; }
+  button.lettre { margin: 0; background: #fff3f8; color: #18304a; border: 2px solid #f0c3d6; padding: 8px 4px; text-align: center; min-height: 84px; }
+  button.lettre b { display: block; font-size: 34px; line-height: 1.3; font-weight: 600; }
+  button.lettre span { display: block; font-size: 15px; color: #5b7088; font-weight: 500; }
+  button.lettre:active, td.son:active { background: #ffd9e8; }
+  table.grille { font-size: 22px; min-width: 760px; }
+  table.grille th { font-size: 20px; background: #fbe3ed; position: sticky; top: 0; }
+  table.grille th:first-child, table.grille td:first-child { position: sticky; left: 0; background: #fbe3ed; font-weight: 700; }
+  table.grille td { padding: 6px 4px; cursor: pointer; }
+  table.grille small { display: block; font-size: 11px; color: #5b7088; font-family: system-ui, sans-serif; }
+  .defile { max-height: 78vh; overflow: auto; border-radius: 10px; }
+  .grande { font-size: 96px; line-height: 1.2; text-align: center; margin: 8px 0; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .options button.option { text-align: center; font-size: 22px; margin: 0; }
+  [hidden] { display: none !important; }
+  @media print { .defile { max-height: none; overflow: visible; } table.grille { font-size: 15px; min-width: 0; } table.grille small { display: none; } }
+</style>
+</head>
+<body>
+<header class="entete">
+  <small>TAMOUL • 3e</small>
+  <h1>L’alphabet tamoul <span class="ta">தமிழ் எழுத்துக்கள்</span></h1>
+  <p>12 voyelles, 18 consonnes, 1 lettre spéciale et 216 lettres combinées : 247 lettres en tout.</p>
+</header>
+<main>
+  <nav class="ancres">
+    <a href="#voyelles">Voyelles</a><a href="#consonnes">Consonnes</a><a href="#tableau">Grand tableau</a><a href="#grantha">Lettres grantha</a><a href="#quiz">Quiz</a>
+  </nav>
+
+  <section id="voyelles">
+    <h2>Les 12 voyelles <span class="ta">உயிர் எழுத்துக்கள்</span></h2>
+    <p>On les appelle <i>uyir eḻuttu</i>, « lettres de vie ». Cinq sont courtes, sept sont longues (ā, ī, ū, ē, ai, ō, au). <span class="compteur">🔊 Touche une lettre pour l’entendre (si l’appareil a une voix tamoule).</span></p>
+    <div class="lettres" id="zone-voyelles"></div>
+    <div class="retenir"><p>Le trait sur une voyelle (ā, ī, ū, ē, ō) veut dire qu’elle est <b>longue</b> : on la tient deux fois plus longtemps. En tamoul, la longueur change le sens du mot.</p></div>
+  </section>
+
+  <section id="consonnes">
+    <h2>Les 18 consonnes <span class="ta">மெய் எழுத்துக்கள்</span></h2>
+    <p>On les appelle <i>mey eḻuttu</i>, « lettres du corps ». Le petit point au-dessus (<span class="ta">புள்ளி</span>, <i>puḷḷi</i>) indique que la consonne est seule, sans voyelle.</p>
+    <div class="lettres" id="zone-consonnes"></div>
+    <div class="astuce"><p><b>Trois familles</b> de six consonnes : les <b>dures</b> (<span class="ta">க் ச் ட் த் ப் ற்</span>), les <b>douces</b> ou nasales (<span class="ta">ங் ஞ் ண் ந் ம் ன்</span>) et les <b>moyennes</b> (<span class="ta">ய் ர் ல் வ் ழ் ள்</span>).</p></div>
+    <h3>La lettre spéciale <span class="ta">ஆய்த எழுத்து</span></h3>
+    <div class="lettres" id="zone-aytham"></div>
+  </section>
+
+  <section id="tableau">
+    <h2>Le grand tableau : consonne + voyelle <span class="ta">உயிர்மெய் எழுத்துக்கள்</span></h2>
+    <p>Chaque consonne se combine avec chaque voyelle : 18 × 12 = <b>216 lettres</b> <i>uyirmey</i>. La consonne garde sa forme et un signe s’ajoute autour d’elle. Fais glisser le tableau vers la droite pour tout voir, et touche une case pour l’entendre.</p>
+    <div class="defile"><table class="grille ta" id="grille"></table></div>
+    <div class="retenir"><p><b>Les signes des voyelles</b> (montrés ici sur <span class="ta">க</span>) :</p>
+      <p class="ta" style="font-size:22px" id="signes"></p></div>
+    <div class="attention"><p><b>Formes irrégulières à connaître :</b> avec <i>u</i> et <i>ū</i>, la lettre change de forme selon la consonne (<span class="ta">கு, சு, டு, மு, ரு, து, நு, லு</span>… et <span class="ta">கூ, சூ, டூ, மூ, ரூ, தூ, நூ, லூ</span>). Il faut les apprendre ligne par ligne.</p></div>
+    <button class="secondaire" onclick="window.print()">Imprimer le tableau</button>
+  </section>
+
+  <section id="grantha">
+    <h2>Les lettres grantha <span class="ta">கிரந்த எழுத்துக்கள்</span></h2>
+    <p>Elles ne font pas partie des 247 lettres, mais on les rencontre dans les mots empruntés au sanskrit ou aux langues étrangères (prénoms, mots modernes).</p>
+    <div class="lettres" id="zone-grantha"></div>
+  </section>
+
+  <section id="quiz">
+    <h2>Quiz : je reconnais les lettres</h2>
+    <p>20 lettres tirées au hasard parmi les voyelles et les consonnes. Choisis la bonne prononciation.</p>
+    <div id="zone-quiz"></div>
+  </section>
+</main>
+
+<script src="../../assets/commun.js" data-lecon></script>
+<script>
+(function () {
+  // [lettre, signe de voyelle, translittération, aide de prononciation pour un francophone]
+  const VOYELLES = [['அ', '', 'a', 'a court'], ['ஆ', 'ா', 'ā', 'a long'], ['இ', 'ி', 'i', 'i court'], ['ஈ', 'ீ', 'ī', 'i long'],
+    ['உ', 'ு', 'u', 'ou court'], ['ஊ', 'ூ', 'ū', 'ou long'], ['எ', 'ெ', 'e', 'é court'], ['ஏ', 'ே', 'ē', 'é long'],
+    ['ஐ', 'ை', 'ai', 'aï'], ['ஒ', 'ொ', 'o', 'o court'], ['ஓ', 'ோ', 'ō', 'o long'], ['ஔ', 'ௌ', 'au', 'aou']];
+  // [consonne de base, translittération, aide]
+  const CONSONNES = [['க', 'k', 'k (ou g)'], ['ங', 'ṅ', 'ng'], ['ச', 'c', 's ou tch'], ['ஞ', 'ñ', 'gn'], ['ட', 'ṭ', 't, langue retournée'], ['ண', 'ṇ', 'n, langue retournée'],
+    ['த', 't', 't (ou d) sur les dents'], ['ந', 'n', 'n sur les dents'], ['ப', 'p', 'p (ou b)'], ['ம', 'm', 'm'], ['ய', 'y', 'y'], ['ர', 'r', 'r roulé léger'],
+    ['ல', 'l', 'l'], ['வ', 'v', 'v'], ['ழ', 'ḻ', 'zh, langue retournée'], ['ள', 'ḷ', 'l, langue retournée'], ['ற', 'ṟ', 'r roulé fort'], ['ன', 'ṉ', 'n']];
+  const GRANTHA = [['ஜ', 'ja', 'dj'], ['ஷ', 'ṣa', 'ch'], ['ஸ', 'sa', 's'], ['ஹ', 'ha', 'h soufflé'], ['க்ஷ', 'kṣa', 'kch'], ['ஸ்ரீ', 'śrī', 'chrî']];
+  const PULLI = '்';
+  const $ = (id) => document.getElementById(id);
+
+  // Prononciation par la voix tamoule de l'appareil, si elle existe.
+  function dire(texte) {
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(texte);
+    u.lang = 'ta-IN'; u.rate = 0.7;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+  document.addEventListener('click', (ev) => { const e = ev.target.closest('[data-dire]'); if (e) dire(e.dataset.dire); });
+
+  const carte = (lettre, trans, aide) => `<button class="lettre" data-dire="${lettre}"><b class="ta">${lettre}</b><span>${trans}</span><span>${aide}</span></button>`;
+  $('zone-voyelles').innerHTML = VOYELLES.map((v) => carte(v[0], v[2], v[3])).join('');
+  $('zone-consonnes').innerHTML = CONSONNES.map((c) => carte(c[0] + PULLI, c[1], c[2])).join('');
+  $('zone-aytham').innerHTML = carte('ஃ', 'ḵ (āytam)', 'h soufflé, rare');
+  $('zone-grantha').innerHTML = GRANTHA.map((g) => carte(g[0], g[1], g[2])).join('');
+  $('signes').innerHTML = VOYELLES.map((v) => 'க' + v[1] + ' <small style="font-family:system-ui">(k' + v[2] + ')</small>').join(' · ');
+
+  // Grand tableau 18 × 12
+  let h = '<tr><th></th>' + VOYELLES.map((v) => `<th>${v[0]}<small>${v[2]}</small></th>`).join('') + '</tr>';
+  CONSONNES.forEach((c) => {
+    h += `<tr><td>${c[0] + PULLI}<small>${c[1]}</small></td>` +
+      VOYELLES.map((v) => `<td class="son" data-dire="${c[0] + v[1]}">${c[0] + v[1]}<small>${c[1] + v[2]}</small></td>`).join('') + '</tr>';
+  });
+  $('grille').innerHTML = h;
+
+  // Quiz
+  const melange = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const LETTRES = [...VOYELLES.map((v) => ({ l: v[0], r: v[2] + ' — ' + v[3], g: 'v' })), ...CONSONNES.map((c) => ({ l: c[0] + PULLI, r: c[1] + ' — ' + c[2], g: 'c' }))];
+  const zone = $('zone-quiz');
+  let serie, i, bons, rates;
+  function debut() { serie = melange(LETTRES).slice(0, 20); i = 0; bons = 0; rates = []; question(); }
+  function question() {
+    if (i === serie.length) { bilan(); return; }
+    const q = serie[i];
+    const choix = melange([q, ...melange(LETTRES.filter((x) => x.g === q.g && x !== q)).slice(0, 3)]);
+    zone.innerHTML = `<progress max="${serie.length}" value="${i}"></progress><p class="compteur">Lettre ${i + 1} / ${serie.length}</p>` +
+      `<p class="grande ta">${q.l}</p><div class="options">` + choix.map((c, k) => `<button class="option" data-k="${k}">${c.r}</button>`).join('') + '</div><div id="retour"></div>';
+    zone.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => {
+      const ok = choix[b.dataset.k] === q;
+      zone.querySelectorAll('.option').forEach((x) => { x.disabled = true; if (choix[x.dataset.k] === q) x.classList.add('juste'); });
+      if (ok) bons++; else { b.classList.add('faux'); rates.push(q); }
+      dire(q.l);
+      $('retour').innerHTML = `<p class="${ok ? 'bon' : 'faible'}">${ok ? '✓ Bravo !' : '✗ C’était : ' + q.r}</p><button id="suite">${i === serie.length - 1 ? 'Voir mon résultat' : 'Lettre suivante'}</button>`;
+      $('suite').addEventListener('click', () => { i++; question(); });
+    }));
+  }
+  function bilan() {
+    const n = serie.length;
+    window.Cours6e.enregistrerScore(bons, n);
+    zone.innerHTML = `<p class="note-finale ${bons / n >= 0.7 ? 'bon' : 'faible'}">${bons} / ${n}</p>` +
+      (rates.length ? '<h3>Lettres à revoir</h3><div class="lettres">' + rates.map((q) => carte(q.l, q.r, '')).join('') + '</div>' : '<p>Aucune erreur, bravo !</p>') +
+      '<button class="secondaire" id="encore">Refaire une série</button>';
+    $('encore').addEventListener('click', debut);
+  }
+  debut();
+})();
+</script>
+</body>
+</html>
