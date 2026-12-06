@@ -10,3 +10,13 @@ body { --entete: #23743a; --barre: #154a24; }
 .g-clav > b { background: #dcdcfb; } .g-dents > b { background: #b9c9e6; } .g-pouce > b { background: #f26a5a; color: #fff; }
 .choisir[data-etat="doigts"] .g-doigts, .choisir[data-etat="trou"] .g-trou, .choisir[data-etat="clav"] .g-clav, .choisir[data-etat="dents"] .g-dents { background: #fff3b0; }
 .choisir .choix button.actif { background: #23743a; color: #fff; }
+/* Exercice interactif sur les espèces : animaux à entourer et à relier. */
+.especes svg { display: block; width: 100%; max-width: 900px; margin: 12px auto; border-radius: 10px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.especes ellipse { fill: transparent; stroke: transparent; stroke-width: 5; cursor: pointer; outline: none; }
+.especes ellipse.choisi { stroke: #f08a00; stroke-dasharray: 12 8; }
+.especes ellipse:focus-visible { stroke: #8aa; stroke-dasharray: 4 6; }
+.especes line { stroke-width: 5; stroke-linecap: round; pointer-events: none; }
+.especes [data-paire="1"] { stroke: #d1344a; } .especes [data-paire="2"] { stroke: #1766a5; } .especes [data-paire="3"] { stroke: #16836b; }
+.especes [data-paire="4"] { stroke: #7a3fc2; } .especes [data-paire="5"] { stroke: #b8860b; }
+.especes label { display: block; margin: 14px 0 6px; font-weight: 700; }
+.especes textarea { display: block; font: inherit; font-weight: 400; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px; border: 2px solid #c6d5e4; border-radius: 10px; }

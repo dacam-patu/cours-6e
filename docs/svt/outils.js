@@ -124,5 +124,96 @@
     '<rect x="125" y="104" width="170" height="52" rx="10" fill="#fde8e8" stroke="#d1344a" stroke-width="2"/>' + txt(210, 127, 'Mulet', mil + ' style="font-weight:700"') +
     txt(210, 146, 'stérile : pas de descendants', mil + ' class="s"'), 460);
 
-  window.SV = { photo, demarche, systemeSolaire, effetSerre, oceans, frise, fossilisation, boites, hybride };
+  // Exercice interactif « Exercice sur les espèces » : on touche deux animaux pour les entourer et les relier,
+  // puis on écrit le nombre d'espèces et ce qu'on pense de l'animal mystère.
+  const ANIMAUX = {
+    taureau: ['le taureau', 135, 108, 115, 55], tigre: ['le tigre du Bengale', 435, 75, 100, 68], porc: ['le porc', 718, 80, 90, 62],
+    crapaud: ['le crapaud commun', 750, 197, 95, 42], truie: ['la truie', 300, 215, 100, 55], vache: ['la vache', 545, 240, 105, 75],
+    chouette: ['la chouette hulotte', 63, 290, 48, 97], mystere: ['l’animal mystère', 236, 402, 92, 85], grenouille: ['la grenouille verte', 428, 383, 55, 58],
+    lionne: ['la lionne d’Afrique', 655, 416, 78, 76], hibou: ['le hibou grand-duc', 814, 350, 66, 93],
+  };
+  const INDICES = {
+    'chouette+hibou': 'La chouette n’est pas la femelle du hibou : ce sont deux espèces différentes.',
+    'crapaud+grenouille': 'Le crapaud n’est pas le mâle de la grenouille : ce sont deux espèces différentes.',
+    'lionne+tigre': 'La lionne est la femelle du lion, pas celle du tigre.',
+  };
+  function especes() {
+    const zones = Object.entries(ANIMAUX).map(([k, [nom, x, y, rx, ry]]) =>
+      `<ellipse data-animal="${k}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" tabindex="0" role="button" aria-label="${nom}"/>`).join('');
+    return '<div class="especes">' +
+      '<p><b>1) Entoure et relie les animaux appartenant à la même espèce.</b><br>Touche un animal, puis un deuxième : ils sont entourés et reliés. Touche un animal déjà relié pour effacer le trait.</p>' +
+      `<svg viewBox="0 0 900 492" role="group" aria-label="Taureau, tigre du Bengale, porc, crapaud commun, truie, vache, chouette hulotte, grenouille verte, hibou grand-duc, lionne d’Afrique, animal mystère"><image href="images/exercice-especes.jpg" width="900" height="492"/><g class="liens"></g>${zones}</svg>` +
+      '<label>2) Combien trouves-tu d’espèces différentes ? <input type="number" min="0" max="20" inputmode="numeric" class="nb-especes"></label>' +
+      '<label>3) Que dire de l’animal mystère ?<textarea class="mystere" rows="3" placeholder="Écris ta réponse ici…"></textarea></label>' +
+      '<p><button type="button" data-verifier>Vérifier mes réponses</button> <button type="button" class="secondaire" data-effacer>Tout effacer</button></p>' +
+      '<div class="retour-especes"></div></div>';
+  }
+  function defaire(z, n) {
+    z.querySelectorAll(`[data-paire="${n}"]`).forEach((x) => (x.tagName === 'line' ? x.remove() : x.removeAttribute('data-paire')));
+  }
+  function toucher(e) {
+    const z = e.closest('.especes'), choisi = z.querySelector('ellipse.choisi');
+    z.querySelector('.retour-especes').replaceChildren();
+    if (e.dataset.paire) { defaire(z, e.dataset.paire); return; }
+    if (e === choisi) { e.classList.remove('choisi'); return; }
+    if (!choisi) { e.classList.add('choisi'); return; }
+    let n = 1;
+    while (z.querySelector(`[data-paire="${n}"]`)) n++;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    [['x1', 'cx', choisi], ['y1', 'cy', choisi], ['x2', 'cx', e], ['y2', 'cy', e]].forEach(([a, b, x]) => l.setAttribute(a, x.getAttribute(b)));
+    l.dataset.paire = n;
+    z.querySelector('.liens').append(l);
+    choisi.classList.remove('choisi');
+    choisi.dataset.paire = e.dataset.paire = n;
+  }
+  function verifier(z) {
+    const paires = {};
+    z.querySelectorAll('ellipse[data-paire]').forEach((e) => (paires[e.dataset.paire] = paires[e.dataset.paire] || []).push(e.dataset.animal));
+    const cles = Object.values(paires).map((p) => p.sort().join('+'));
+    const justes = cles.filter((c) => c === 'taureau+vache' || c === 'porc+truie'), fausses = cles.filter((c) => !justes.includes(c));
+    const lignes = [];
+    const dire = (ok, texte) => lignes.push(`<p class="${ok ? 'bon' : 'faible'}">${ok ? '✓' : '✗'} ${texte}</p>`);
+    // 1) les paires
+    if (!cles.length) dire(false, '<b>1)</b> Tu n’as encore relié aucun animal. Cherche le mâle et la femelle d’une même espèce.');
+    else if (justes.length === 2 && !fausses.length) dire(true, '<b>1)</b> Bravo ! Le taureau et la vache, le porc et la truie : ce sont le mâle et la femelle de la même espèce.');
+    else {
+      fausses.forEach((c) => {
+        const [a, b] = c.split('+');
+        dire(false, `<b>1)</b> ${ANIMAUX[a][0][0].toUpperCase() + ANIMAUX[a][0].slice(1)} et ${ANIMAUX[b][0]} ne sont pas de la même espèce. ` +
+          (INDICES[c] || (c.includes('mystere') ? 'L’animal mystère ne va avec aucun autre : regarde-le bien pour la question 3.' : 'Se ressembler ne suffit pas : cherche le mâle et la femelle.')));
+      });
+      if (justes.length) dire(justes.length === 2 && !fausses.length, `<b>1)</b> Tu as trouvé ${justes.length} bonne${justes.length > 1 ? 's' : ''} paire${justes.length > 1 ? 's' : ''} sur 2.` + (justes.length < 2 ? ' Il en reste une à trouver.' : ' Efface les traits en trop.'));
+      else if (!fausses.length) dire(false, '<b>1)</b> Il y a 2 paires à trouver.');
+      else dire(false, '<b>1)</b> Il y a 2 paires à trouver : cherche le mâle et la femelle d’une même espèce.');
+    }
+    // 2) le nombre d'espèces
+    const v = z.querySelector('.nb-especes').value.trim();
+    if (v === '') dire(false, '<b>2)</b> Écris le nombre d’espèces dans la case.');
+    else if (Number(v) === 8) dire(true, '<b>2)</b> Oui, 8 espèces : la vache (avec le taureau), le porc (avec la truie), le tigre, le lion, le crapaud, la grenouille, la chouette et le hibou.');
+    else dire(false, `<b>2)</b> Ce n’est pas ${v}. Compte une seule espèce pour un mâle et sa femelle, et ne compte pas l’animal mystère.`);
+    // 3) l'animal mystère : réponse libre, on repère les mots importants
+    const t = z.querySelector('.mystere').value.toLowerCase();
+    if (!t.trim()) dire(false, '<b>3)</b> Écris ta réponse sur l’animal mystère.');
+    else if (/hybride/.test(t) || (/lion/.test(t) && /tigre/.test(t))) dire(true, '<b>3)</b> Bien vu : il a la crinière du lion et les rayures du tigre, c’est un <b>hybride</b>. Compare ta phrase avec la correction.');
+    else dire(false, '<b>3)</b> Regarde bien sa crinière et ses rayures : à quels animaux de l’image ressemble-t-il ? Est-ce une espèce ?');
+    z.querySelector('.retour-especes').innerHTML = lignes.join('');
+  }
+  document.addEventListener('click', (ev) => {
+    const z = ev.target.closest('.especes');
+    if (!z) return;
+    const e = ev.target.closest('ellipse[data-animal]');
+    if (e) toucher(e);
+    else if (ev.target.closest('[data-verifier]')) verifier(z);
+    else if (ev.target.closest('[data-effacer]')) {
+      z.querySelectorAll('.liens line').forEach((l) => l.remove());
+      z.querySelectorAll('ellipse').forEach((x) => { x.classList.remove('choisi'); x.removeAttribute('data-paire'); });
+      z.querySelector('.nb-especes').value = ''; z.querySelector('.mystere').value = '';
+      z.querySelector('.retour-especes').replaceChildren();
+    }
+  });
+  document.addEventListener('keydown', (ev) => {
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('.especes ellipse')) { ev.preventDefault(); toucher(ev.target); }
+  });
+
+  window.SV = { photo, demarche, systemeSolaire, effetSerre, oceans, frise, fossilisation, boites, hybride, especes };
 })();
