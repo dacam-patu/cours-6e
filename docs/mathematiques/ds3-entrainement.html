@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DS 3 (entraînement) – Maths 6e</title>
+<link rel="stylesheet" href="parcours/parcours.css">
+<style>
+  .rep { display: block; margin: 12px 0 4px; font-weight: 700; }
+  .rep input[type=text], .rep textarea { display: block; font: inherit; font-weight: 400; width: 100%; margin-top: 6px; padding: 10px; border: 2px solid #c6d5e4; border-radius: 10px; }
+  .rep.ligne input { display: inline-block; width: 110px; margin: 0 6px; }
+  .choix2 { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .choix2 button { margin: 0; background: #edf4fb; color: #18304a; border: 2px solid transparent; }
+  .choix2 button.on { background: #1766a5; color: #fff; }
+  .retour p { margin: 8px 0; }
+  .nombres { font-size: 20px; font-weight: 700; letter-spacing: .02em; word-spacing: 14px; }
+  svg .vert { stroke: #16836b; stroke-width: 3; } svg .bleu { stroke: #1766a5; stroke-width: 3; }
+  svg text.rouge { fill: #d1344a; font-weight: 700; }
+  @media print { details, .retour, #correction { display: none; } }
+</style>
+</head>
+<body>
+<header class="entete"><small>MATHÉMATIQUES • 6e</small><h1>DS 3 (entraînement)</h1><p>Le sujet d’entraînement du professeur · calculatrice interdite · sur 20</p></header>
+<main>
+<nav class="ancres"><a href="#ex1">Exercice 1</a><a href="#ex2">Exercice 2</a><a href="#ex3">Exercice 3</a><a href="#ex4">Exercice 4</a><a href="#correction">Correction</a></nav>
+
+<section>
+<h2>Avant de commencer</h2>
+<div class="retenir"><p><b>Comme au vrai devoir :</b> calculatrice interdite, sans le cours. Matériel : règle, équerre, compas, rapporteur, crayon bien taillé, stylos vert et bleu.</p>
+<p>Les exercices 1 et 2 se font ici, dans les cases. Les exercices 3 et 4 se font sur une feuille : ce sont des figures à tracer.</p></div>
+<button class="secondaire" onclick="window.print()">Imprimer le sujet</button>
+</section>
+
+<section id="ex1">
+<h2>Exercice 1 <span class="points">(6 pts)</span></h2>
+<p>Pour chaque tableau, indique si les deux grandeurs considérées sont proportionnelles ou non. Justifie tes réponses.</p>
+
+<h3>1) Prix des cahiers <span class="points">(3 pts)</span></h3>
+<div class="defile"><table><tr><th>Nombre de cahiers</th><td>2</td><td>4</td><td>5</td></tr><tr><th>Prix payé (en €)</th><td>8</td><td>16</td><td>20</td></tr></table></div>
+<div class="choix2" data-q="cahiers"><button type="button" data-v="oui">Proportionnelles</button><button type="button" data-v="non">Pas proportionnelles</button></div>
+<label class="rep">Je justifie (écris tes calculs) :<textarea rows="3" id="j-cahiers" placeholder="Écris tes calculs et ta phrase ici…"></textarea></label>
+
+<h3>2) Prix des mangues <span class="points">(3 pts)</span></h3>
+<div class="defile"><table><tr><th>Nombre de mangues</th><td>2</td><td>4</td><td>6</td></tr><tr><th>Prix payé (en €)</th><td>4</td><td>8</td><td>9</td></tr></table></div>
+<div class="choix2" data-q="mangues"><button type="button" data-v="oui">Proportionnelles</button><button type="button" data-v="non">Pas proportionnelles</button></div>
+<label class="rep">Je justifie (écris tes calculs) :<textarea rows="3" id="j-mangues" placeholder="Écris tes calculs et ta phrase ici…"></textarea></label>
+</section>
+
+<section id="ex2">
+<h2>Exercice 2 <span class="points">(4 pts)</span></h2>
+<h3>1) Lire l’abscisse du point U et N. <span class="points">(1,5 pt)</span></h3>
+<div id="axe"></div>
+<p class="rep ligne">U ( <input type="text" inputmode="decimal" id="r-u" aria-label="Abscisse de U"> ) &nbsp; N ( <input type="text" inputmode="decimal" id="r-n" aria-label="Abscisse de N"> )</p>
+
+<h3>2) Convertir <span class="points">(1 pt)</span></h3>
+<p class="rep ligne">6,5 m = <input type="text" inputmode="decimal" id="r-cm" aria-label="6,5 m en cm"> cm</p>
+
+<h3>3) Ranger les nombres suivants dans l’ordre croissant <span class="points">(1,5 pt)</span></h3>
+<p class="nombres">3,41 8,12 5,04 8,7 3,102 14</p>
+<label class="rep">Ma réponse (sépare les nombres par le signe &lt;) :<input type="text" id="r-ordre" placeholder="… < … < … < … < … < …" autocomplete="off"></label>
+
+<p><button type="button" id="verifier">Vérifier les exercices 1 et 2</button></p>
+<div class="retour" id="retour"></div>
+</section>
+
+<section id="ex3">
+<h2>Exercice 3 <span class="points">(4 pts)</span></h2>
+<p>Fais cet exercice sur la feuille du professeur, ou imprime cette page, ou reproduis la figure sur ton cahier.</p>
+<div id="fig3"></div>
+<p>1) Trace en vert la droite parallèle à (AC) passant par B. <span class="points">(1 pt)</span><br>
+2) Trace en bleu la droite perpendiculaire à (AB) passant par D. Marque le codage. <span class="points">(1,5 pt)</span><br>
+3) Trace en bleu le cercle de centre A et de rayon 3 cm. <span class="points">(1,5 pt)</span></p>
+</section>
+
+<section id="ex4">
+<h2>Exercice 4 <span class="points">(6 pts)</span></h2>
+<p>1) Construire un triangle ABC tel que AB = 4,6 cm, BC = 6,9 cm et <span class="ang">ABC</span> = 36°. Codez la figure.</p>
+<p>2) Construire un triangle NOS tel que NO = 4,7 cm, <span class="ang">NOS</span> = 52° et <span class="ang">SNO</span> = 70°. Codez la figure.</p>
+</section>
+
+<section id="correction">
+<h2>Correction et barème</h2>
+<p>Termine tout le sujet avant d’ouvrir les corrections. Corrige ta copie au stylo vert avec un parent, compte tes points, puis note ton résultat.</p>
+<p class="compteur">Correction proposée par le site : le détail des points est indicatif, compare avec la correction faite en classe.</p>
+
+<details><summary>Correction de l’exercice 1 (6 pts)</summary>
+<p><b>1) Prix des cahiers.</b> On calcule les quotients : 8 ÷ 2 = 4 ; 16 ÷ 4 = 4 ; 20 ÷ 5 = 4.</p>
+<p>Les quotients sont tous égaux : on multiplie toujours le nombre de cahiers par le même nombre, 4. Donc le prix payé est <b>proportionnel</b> au nombre de cahiers (le coefficient de proportionnalité est 4). <i>(réponse 1 pt, justification 2 pts)</i></p>
+<p><b>2) Prix des mangues.</b> 4 ÷ 2 = 2 ; 8 ÷ 4 = 2 ; mais 9 ÷ 6 = 1,5.</p>
+<p>Les quotients ne sont pas tous égaux (2 × 6 = 12 et non 9). Donc le prix payé n’est <b>pas proportionnel</b> au nombre de mangues. <i>(réponse 1 pt, justification 2 pts)</i></p>
+</details>
+
+<details><summary>Correction de l’exercice 2 (4 pts)</summary>
+<p><b>1)</b> L’unité est partagée en 10 : chaque graduation vaut 0,1. U est sur la 9<sup>e</sup> graduation après 0 et N sur la 11<sup>e</sup> : <b>U(0,9)</b> et <b>N(1,1)</b>. <i>(0,75 pt par abscisse)</i></p>
+<p><b>2)</b> 1 m = 100 cm, donc 6,5 m = 6,5 × 100 = <b>650 cm</b>. <i>(1 pt)</i></p>
+<p><b>3)</b> On compare d’abord les parties entières, puis les dixièmes, puis les centièmes : <b>3,102 &lt; 3,41 &lt; 5,04 &lt; 8,12 &lt; 8,7 &lt; 14</b>. <i>(1,5 pt)</i></p>
+<p>Attention : 3,102 &lt; 3,41 car 1 dixième &lt; 4 dixièmes ; 8,12 &lt; 8,7 car 1 dixième &lt; 7 dixièmes.</p>
+</details>
+
+<details><summary>Correction de l’exercice 3 (4 pts)</summary>
+<div id="fig3c"></div>
+<p><b>1)</b> La droite (AC) n’est pas tracée : on peut la tracer au crayon. La droite verte passe par B et ne coupe jamais (AC) : on la trace avec la règle et l’équerre que l’on fait glisser. <i>(1 pt)</i></p>
+<p><b>2)</b> On pose un côté de l’angle droit de l’équerre sur (AB) et on fait glisser jusqu’au point D. On code l’angle droit à l’intersection. <i>(droite 1 pt, codage 0,5 pt)</i></p>
+<p><b>3)</b> On prend un écartement de 3 cm sur la règle avec le compas, on pique en A et on trace le cercle. <i>(1,5 pt)</i></p>
+</details>
+
+<details><summary>Correction de l’exercice 4 (6 pts)</summary>
+<p><b>1) Triangle ABC</b> <i>(3 pts)</i></p>
+<div id="fig4a"></div>
+<p>① On trace le segment [BC] de 6,9 cm.<br>② Avec le rapporteur, centre sur B, on trace une demi-droite d’origine B qui fait un angle de 36° avec [BC).<br>③ Sur cette demi-droite, on place A à 4,6 cm de B.<br>④ On trace [AC] et on code la figure : les deux longueurs et l’angle de 36°.</p>
+<p><b>2) Triangle NOS</b> <i>(3 pts)</i></p>
+<div id="fig4b"></div>
+<p>① On trace le segment [NO] de 4,7 cm.<br>② Avec le rapporteur, centre sur O, on trace une demi-droite d’origine O qui fait un angle de 52° avec [ON).<br>③ Avec le rapporteur, centre sur N, on trace une demi-droite d’origine N qui fait un angle de 70° avec [NO).<br>④ Les deux demi-droites se coupent en S. On code la figure : la longueur et les deux angles.</p>
+<p>Pour vérifier : le troisième angle <span class="ang">NSO</span> doit mesurer 180 − (52 + 70) = 58°.</p>
+<p class="compteur">Les figures sont à l’échelle sur l’écran, pas en vraie grandeur : mesure sur ta feuille avec ta règle et ton rapporteur.</p>
+</details>
+
+<h3>Ma note sur 20</h3>
+<input type="number" min="0" max="20" step="0.5" inputmode="decimal" id="note">
+<button type="button" id="enregistrer">Enregistrer ma note</button>
+<p id="note-ok" class="bon"></p>
+</section>
+</main>
+
+<script src="../assets/commun.js" data-lecon></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const r1 = (n) => Math.round(n * 10) / 10;
+  const S = (w, h, c, max) => `<svg class="fig" viewBox="0 0 ${w} ${h}" style="max-width:${max || w}px" role="img">${c}</svg>`;
+  const L = (x1, y1, x2, y2, k = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="t ${k}"/>`;
+  const T = (x, y, s, k = '') => `<text x="${x}" y="${y}" class="${k}">${s}</text>`;
+  const X = (x, y, n, dx, dy) => `<path d="M${x - 6} ${y - 6} l12 12 m0 -12 l-12 12" class="t"/>` + T(x + dx, y + dy, n);
+  const arc = (x, y, r, d1, d2, k = '') => {
+    const p = (d) => [r1(x + r * Math.cos(d * Math.PI / 180)), r1(y - r * Math.sin(d * Math.PI / 180))];
+    const [a, b] = [p(d1), p(d2)];
+    return `<path d="M${a[0]} ${a[1]} A${r} ${r} 0 0 0 ${b[0]} ${b[1]}" class="t fin ${k}"/>`;
+  };
+
+  // Exercice 2 : demi-droite graduée de 0 à 1, R, U et N (une graduation = 0,1).
+  (function () {
+    const x = (j) => 40 + j * 40;
+    let h = '<path d="M40 60 H560 l-9 -5 m9 5 l-9 5" class="t fin"/>';
+    for (let j = 0; j <= 12; j++) h += L(x(j), j % 10 ? 55 : 50, x(j), j % 10 ? 65 : 70, 'fin');
+    h += T(x(0) - 4, 90, '0') + T(x(10) - 4, 90, '1');
+    [[4, 'R'], [9, 'U'], [11, 'N']].forEach(([j, n]) => { h += L(x(j), 48, x(j), 72, 'r') + T(x(j) - 5, 38, n, 'rouge'); });
+    $('axe').innerHTML = S(580, 100, h, 600);
+  })();
+
+  // Exercice 3 : la figure du sujet, puis la même avec les tracés demandés.
+  const sujet3 = L(27, 17, 525, 498) + L(410, 17, 364, 498) +
+    X(178, 163, 'A', -24, 2) + X(396, 170, 'C', 12, 2) + X(377, 355, 'B', 14, 0) + X(604, 248, 'D', 14, -8) + X(120, 302, 'E', -24, -4);
+  $('fig3').innerHTML = S(660, 510, sujet3, 620);
+  $('fig3c').innerHTML = S(660, 510, sujet3 +
+    L(120, 163 - 1.9, 650, 163 + 15.2, 'fin tir') +                       // (AC), au crayon
+    L(120, 346.7, 650, 363.8, 'vert') +                                    // parallèle à (AC) passant par B
+    L(652.9, 197.4, 367.8, 492.8, 'bleu') +                                // perpendiculaire à (AB) passant par D
+    '<path d="M432.8 408.8 l-8.3 8.6 l8.3 8 " class="t fin"/>' +           // codage de l'angle droit
+    '<circle cx="178" cy="163" r="131" class="t bleu"/>' +                 // cercle de centre A, rayon 3 cm
+    L(178, 163, 178, 32, 'fin tir') + T(184, 100, '3 cm', 's'), 620);
+
+  // Exercice 4 : les deux triangles codés (40 unités pour 1 cm).
+  $('fig4a').innerHTML = S(340, 185,
+    `<polygon points="30,150 306,150 178.8,41.8" class="t"/>` + arc(30, 150, 34, 0, 36, 'r') +
+    T(12, 156, 'B') + T(312, 156, 'C') + T(174, 32, 'A') + T(70, 138, '36°', 's') + T(140, 172, '6,9 cm', 's') + T(62, 88, '4,6 cm', 's'), 380);
+  $('fig4b').innerHTML = S(280, 235,
+    `<polygon points="40,200 228,200 99.8,35.8" class="t"/>` + arc(40, 200, 30, 0, 70, 'r') + arc(228, 200, 30, 128, 180, 'r') +
+    T(22, 206, 'N') + T(234, 206, 'O') + T(94, 26, 'S') + T(68, 180, '70°', 's') + T(172, 186, '52°', 's') + T(112, 222, '4,7 cm', 's'), 320);
+
+  // Boutons « Proportionnelles / Pas proportionnelles »
+  const choix = {};
+  document.querySelectorAll('.choix2').forEach((z) => z.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    choix[z.dataset.q] = b.dataset.v;
+    z.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+  }));
+
+  // Vérification des exercices 1 et 2
+  const nombre = (s) => { s = String(s).trim().replace(',', '.'); return s === '' || isNaN(s) ? null : Number(s); };
+  $('verifier').addEventListener('click', () => {
+    const lignes = [];
+    const dire = (ok, t) => lignes.push(`<p class="${ok ? 'bon' : 'faible'}">${ok ? '✓' : '✗'} ${t}</p>`);
+    const prop = (cle, nom, attendu, indice) => {
+      if (!choix[cle]) dire(false, `<b>Exercice 1, ${nom} :</b> choisis une réponse.`);
+      else if (choix[cle] === attendu) dire(true, `<b>Exercice 1, ${nom} :</b> bonne réponse.` + ($('j-' + cle).value.trim() ? ' Compare ta justification avec la correction.' : ' N’oublie pas de justifier avec des calculs : c’est 2 points sur 3.'));
+      else dire(false, `<b>Exercice 1, ${nom} :</b> ce n’est pas ça. ${indice}`);
+    };
+    prop('cahiers', 'les cahiers', 'oui', 'Calcule le prix d’un cahier dans chaque colonne (prix ÷ nombre).');
+    prop('mangues', 'les mangues', 'non', 'Calcule le prix d’une mangue dans chaque colonne, sans oublier la dernière.');
+    const num = (id, nom, attendu, indice) => {
+      const v = nombre($(id).value);
+      if (v === null) dire(false, `<b>Exercice 2, ${nom} :</b> écris un nombre.`);
+      else if (Math.abs(v - attendu) < 1e-9) dire(true, `<b>Exercice 2, ${nom} :</b> c’est juste.`);
+      else dire(false, `<b>Exercice 2, ${nom} :</b> ce n’est pas ça. ${indice}`);
+    };
+    num('r-u', 'abscisse de U', 0.9, 'En combien de parts l’unité est-elle partagée entre 0 et 1 ? Compte les graduations depuis 0.');
+    num('r-n', 'abscisse de N', 1.1, 'N est après 1 : compte les graduations depuis 0.');
+    num('r-cm', 'conversion', 650, 'Rappel : 1 m = 100 cm.');
+    const saisie = $('r-ordre').value.split(/[<>;\s]+/).filter(Boolean).map(nombre);
+    const attendu = [3.102, 3.41, 5.04, 8.12, 8.7, 14];
+    if (!saisie.length) dire(false, '<b>Exercice 2, ordre croissant :</b> écris les six nombres.');
+    else if (saisie.length === 6 && saisie.every((v, i) => v === attendu[i])) dire(true, '<b>Exercice 2, ordre croissant :</b> c’est juste.');
+    else if (saisie.length !== 6 || saisie.includes(null)) dire(false, '<b>Exercice 2, ordre croissant :</b> il faut les six nombres, séparés par le signe &lt;.');
+    else if (saisie.every((v, i) => v === attendu[5 - i])) dire(false, '<b>Exercice 2, ordre croissant :</b> tu as rangé dans l’ordre décroissant. Croissant = du plus petit au plus grand.');
+    else dire(false, '<b>Exercice 2, ordre croissant :</b> ce n’est pas ça. Compare d’abord les parties entières, puis les dixièmes (attention à 3,102 et 3,41, à 8,12 et 8,7).');
+    $('retour').innerHTML = lignes.join('');
+  });
+
+  $('enregistrer').addEventListener('click', () => {
+    const v = nombre($('note').value);
+    if (v === null || v < 0 || v > 20) { alert('Écris une note entre 0 et 20.'); return; }
+    window.Cours6e.enregistrerScore(v, 20);
+    $('note-ok').textContent = '✓ Note enregistrée : ' + String(v).replace('.', ',') + ' / 20.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -38,6 +38,11 @@ window.COURS = {
           description: 'Chapitres 1 à 6 : une séance par jour du 29 novembre au 14 décembre (cours, QCM, exercices, devoirs blancs).',
         },
         {
+          fichier: 'ds3-entrainement.html',
+          titre: 'DS 3 (entraînement)',
+          description: 'Le sujet d’entraînement du professeur : proportionnalité, abscisses, conversion, ordre croissant, droites, cercle et triangles, avec correction et barème sur 20.',
+        },
+        {
           fichier: 'tables-multiplication.html',
           titre: 'Tables de multiplication',
           description: 'Les tables de 1 à 10 à consulter, puis un entraînement de 20 calculs (QCM ou réponse à taper) sur les tables de son choix.',
