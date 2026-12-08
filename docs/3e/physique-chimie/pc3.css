@@ -57,3 +57,49 @@ span.grand-symbole { font-size: 1.5em; margin-left: 6px; }
 .pc3-train .question { font-weight: 700; font-size: 1.1em; margin: 4px 0; }
 button.option .nucl, .enonce .nucl { font-size: 1.15em; }
 td.blanc { background: #fff8e3; color: #b58a1c; }
+
+/* ---------- Chapitre 3 : les ions ---------- */
+.pc3 [hidden] { display: none; }
+sub, sup { line-height: 0; }
+.pc3 .choix button sup { font-weight: 700; }
+.pc3 svg .liquide { fill: #d6ebfa; }
+.pc3 svg .electrode { fill: #55606c; }
+.pc3 svg .lampe { fill: #fff; stroke: #18304a; stroke-width: 2; transition: fill .3s; }
+.pc3 svg .fleche { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pc3 svg .fleche.rouge { stroke: #d1344a; }
+
+/* Test de conductivité */
+.pc3-solution svg .mol circle, .pc3-solution svg .mol-l { fill: #f0b35a; stroke: #a8701c; }
+.pc3-solution svg .cat circle, .pc3-solution svg .cat-l { fill: #4a5fc4; stroke: #27357e; }
+.pc3-solution svg .an circle, .pc3-solution svg .an-l { fill: #3aa655; stroke: #1f6b33; }
+.pc3-solution[data-etat="sucre"] svg .cat, .pc3-solution[data-etat="sucre"] svg .an, .pc3-solution[data-etat="sucre"] svg .si-sel { display: none; }
+.pc3-solution[data-etat="sel"] svg .mol, .pc3-solution[data-etat="sel"] svg .si-sucre { display: none; }
+.pc3-solution[data-etat="sel"] svg .lampe { fill: #ffd84a; }
+
+/* Formation d'un ion */
+.pc3-ion svg .nuage { fill: #e7ecf2; stroke: #b4c0cd; stroke-width: 1.5; transition: fill .4s; }
+.pc3-ion svg .nuage.pos { fill: #e8d5f2; }
+.pc3-ion svg .nuage.neg { fill: #cfeccf; }
+.pc3-ion svg .noyau { fill: #33373d; }
+.pc3-ion svg text.noyau-t { fill: #fff; font-weight: 800; font-size: 19px; }
+
+/* Tests par précipitation */
+.pc3-tests svg .liquide { transition: fill .4s; }
+.pc3-tests svg .precipite { opacity: 0; stroke: #8794a3; stroke-width: 1; transition: opacity 1.4s .5s, fill 1.5s; }
+.pc3-tests svg .goutte { fill: #9cc9ec; stroke: #4d86b3; opacity: 0; }
+.pc3-tests.coule svg .goutte { animation: pc3-goutte .45s linear 3; }
+@keyframes pc3-goutte { from { opacity: 1; transform: translateY(0); } to { opacity: 1; transform: translateY(44px); } }
+
+/* Entraînements */
+.pc3-jeu .champs { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; align-items: flex-end; }
+.pc3-jeu label { display: flex; flex-direction: column; font-weight: 600; }
+.pc3-jeu select { font: inherit; padding: 10px; border: 2px solid #c6d5e4; border-radius: 10px; background: #fff; }
+.pc3-jeu .juste { border-color: #16836b; background: #d8f3e6; }
+.pc3-jeu .faux { border-color: #b52e37; background: #fde3e5; }
+.pc3-jeu .question { font-weight: 700; font-size: 1.1em; margin: 4px 0; }
+.pc3-jeu .formule { font-size: 1.25em; font-weight: 700; }
+.pc3-jeu .formule input { width: 70px; }
+table.ions td:nth-child(2), table.ions td:nth-child(4) { font-weight: 700; font-size: 1.1em; }
+table.ions th.cat { background: #e8d5f2; }
+table.ions th.an { background: #cfeccf; }
+.formule-ion { font-size: 2.6em; font-weight: 800; margin: 0; }

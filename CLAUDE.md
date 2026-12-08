@@ -43,11 +43,12 @@ Une page par chapitre (`ch1.html`… : cours, mémo, QCM de 15 questions, exerci
 
 ## Physique-chimie 3e (`docs/3e/physique-chimie/`)
 
-Moteur commun (`assets/chapitre.js`), données dans `window.LECONS` : `ch2.html` + `donnees/ch2.js` (L'infiniment petit : atome, tableau périodique, terres rares, courant dans les métaux).
+Moteur commun (`assets/chapitre.js`), données dans `window.LECONS` : `ch2.html` + `donnees/ch2.js` (L'infiniment petit : atome, tableau périodique, terres rares, courant dans les métaux), `ch3.html` + `donnees/ch3.js` (Les ions), `revision.html` (QCM mélangé ; y ajouter chaque nouveau chapitre).
 
 - `outils.js` (`PC3`) + `pc3.css` : notation `PC3.n(12, 6, 'C')`, schémas interactifs (`PC3.modeles`, `PC3.atome`, `PC3.tableau`, `PC3.courant`), entraînement sans fin (`PC3.entrainement`), atome à identifier (`PC3.mystere(7)`).
 - Schémas redessinés en SVG : les documents du professeur (extraits de manuel) ne sont pas repris en image. PDF dans `CH2/`, `CH3/`, jamais commités.
-- `CH3/` (exercices 1 à 4 et corrections) n'a pas encore de leçon.
+- Chapitre 3 : formule d'un ion `PC3.f('SO4', '2−')`, `PC3.conductivite`, `PC3.ion`, `PC3.tests`, entraînements `PC3.jeu('ion')` et `PC3.jeu('solution')`.
+- Le professeur appelle « ion chromate » l'ion Cr³⁺ (exercice 2 du chapitre 3) : son vocabulaire est conservé.
 
 ## Anglais (`docs/anglais/`)
 

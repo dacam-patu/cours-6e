@@ -103,6 +103,8 @@ window.COURS = {
     { id: '3e-physique-chimie', dossier: '3e/physique-chimie', nom: 'Physique-Chimie', couleur: '#3fb5a3', icone: '⚗️',
       lecons: [
         { fichier: 'ch2.html', titre: 'Chapitre 2 — L’infiniment petit', description: 'Histoire du modèle de l’atome, structure de l’atome, tableau périodique, terres rares, courant dans les métaux : résumé animé, QCM de 20 questions noté sur 20, exercices corrigés.' },
+        { fichier: 'ch3.html', titre: 'Chapitre 3 — Les ions', description: 'Solutions conductrices, formation des ions, cations et anions, formules, tests de reconnaissance (soude, nitrate d’argent), solutions ioniques équilibrées : résumé animé, QCM de 20 questions noté sur 20, exercices corrigés.' },
+        { fichier: 'revision.html', titre: 'Révision générale — chapitres 2 et 3', description: 'Un QCM de 20 questions mélangées sur l’atome et les ions, et les fiches mémo.' },
       ] },
     { id: '3e-svt', dossier: '3e/svt', nom: 'Sciences Vie & Terre', couleur: '#3aa655', icone: '🌱', lecons: [] },
     { id: '3e-technologie', dossier: '3e/technologie', nom: 'Technologie', couleur: '#5b6ee1', icone: '⚙️', lecons: [] },
