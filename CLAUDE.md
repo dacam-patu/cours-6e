@@ -13,7 +13,7 @@ Site statique de révision (synthèses de cours, QCM, exercices) pour deux frèr
 
 - Profils (`commun.js`) : `alexandre` (6e), `devan` (3e A), `parent` (voit les deux classes, choix mémorisé, suivi de chaque enfant). Un élève ne voit que les matières de sa classe.
 - Les matières de 6e sont dans `docs/<matiere>/`. Celles de 3e sont dans `docs/3e/<matiere>/`, avec dans `cours.js` un `id` préfixé (`3e-mathematiques`) et un `dossier` (`3e/mathematiques`).
-- Leçon de 3e avec le moteur commun : chemins en `../../assets/…`, et `<body data-ch="…" data-matiere="3e-…" data-nom="…" data-eleve="devan">`. Le lien « retour » de `assets/chapitre.js` pointe vers `../index.html` : à adapter (`../../index.html`) quand la première leçon de 3e sera créée. Les leçons autonomes (`commun.js` avec `data-lecon`) gèrent déjà le dossier `3e/`.
+- Leçon de 3e avec le moteur commun : chemins en `../../assets/…`, et `<body data-ch="…" data-matiere="3e-…" data-nom="…" data-eleve="devan">`. `chapitre.js` détecte le dossier `3e/` (lien « retour », mention « 3e »). `data-qcm="20"` donne un QCM de 20 questions noté sur 20. Les leçons autonomes (`commun.js` avec `data-lecon`) gèrent déjà le dossier `3e/`.
 - La liste des matières de 3e est une liste standard, à ajuster avec l'emploi du temps réel de Dévan.
 
 ## Parcours de maths (`docs/mathematiques/parcours/`)
@@ -40,6 +40,14 @@ Une page par chapitre (`ch1.html`… : cours, mémo, QCM de 15 questions, exerci
 - `figures.js` contient aussi les animations (SVG animé : `densite`, `solubilite`, `decantation`, `evaporation`, `filtration`…) et le circuit interactif (`circuit`, géré par `chapitre.js`).
 - `images/` : photos et schémas découpés dans les PDF du professeur (`FIGPC.photo('nom')`), commités avec l'accord de l'utilisateur (29/11/2026).
 - PDF du professeur dans `Ch-0N/`, jamais commités.
+
+## Physique-chimie 3e (`docs/3e/physique-chimie/`)
+
+Moteur commun (`assets/chapitre.js`), données dans `window.LECONS` : `ch2.html` + `donnees/ch2.js` (L'infiniment petit : atome, tableau périodique, terres rares, courant dans les métaux).
+
+- `outils.js` (`PC3`) + `pc3.css` : notation `PC3.n(12, 6, 'C')`, schémas interactifs (`PC3.modeles`, `PC3.atome`, `PC3.tableau`, `PC3.courant`), entraînement sans fin (`PC3.entrainement`), atome à identifier (`PC3.mystere(7)`).
+- Schémas redessinés en SVG : les documents du professeur (extraits de manuel) ne sont pas repris en image. PDF dans `CH2/`, `CH3/`, jamais commités.
+- `CH3/` (exercices 1 à 4 et corrections) n'a pas encore de leçon.
 
 ## Anglais (`docs/anglais/`)
 

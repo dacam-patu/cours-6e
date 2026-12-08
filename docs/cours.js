@@ -100,7 +100,10 @@ window.COURS = {
       lecons: [
         { fichier: 'alphabet.html', titre: 'L’alphabet tamoul', description: 'Les 12 voyelles, les 18 consonnes, le grand tableau des 216 lettres combinées, et un quiz pour les reconnaître.' },
       ] },
-    { id: '3e-physique-chimie', dossier: '3e/physique-chimie', nom: 'Physique-Chimie', couleur: '#3fb5a3', icone: '⚗️', lecons: [] },
+    { id: '3e-physique-chimie', dossier: '3e/physique-chimie', nom: 'Physique-Chimie', couleur: '#3fb5a3', icone: '⚗️',
+      lecons: [
+        { fichier: 'ch2.html', titre: 'Chapitre 2 — L’infiniment petit', description: 'Histoire du modèle de l’atome, structure de l’atome, tableau périodique, terres rares, courant dans les métaux : résumé animé, QCM de 20 questions noté sur 20, exercices corrigés.' },
+      ] },
     { id: '3e-svt', dossier: '3e/svt', nom: 'Sciences Vie & Terre', couleur: '#3aa655', icone: '🌱', lecons: [] },
     { id: '3e-technologie', dossier: '3e/technologie', nom: 'Technologie', couleur: '#5b6ee1', icone: '⚙️', lecons: [] },
     { id: '3e-arts-plastiques', dossier: '3e/arts-plastiques', nom: 'Arts plastiques', couleur: '#d9482b', icone: '🎨', lecons: [] },

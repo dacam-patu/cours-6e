@@ -12,6 +12,10 @@
   const etat = Object.assign({ q: {}, comp: {} }, C.donnees(CLE, eleve) || {});
   const chs = document.body.dataset.ch.split(',');
   const racine = document.getElementById('page');
+  const en3e = /\/3e\//.test(location.pathname); // leçon de 3e : rangée dans docs/3e/<matiere>/
+  const CLASSE = en3e ? '3e' : '6e';
+  const NB_QCM = +document.body.dataset.qcm || 15; // <body data-qcm="20"> : QCM de 20 questions, noté sur 20
+  const vues = new Set(); // questions déjà posées depuis l'ouverture de la page
 
   function melange(a) {
     a = [...a];
@@ -38,9 +42,16 @@
   chs.forEach((k) => {
     Q[k] = P.chapitres[k].questions.map((q, i) => ({ id: k + '-' + i, ch: k, q: q[0], bonne: q[1], faux: q[2], exp: q[3] }));
   });
-  const priorite = (q) => { const s = etat.q[q.id]; return !s ? 1 : s.s === 0 ? 0 : 1 + s.s; };
+  // Une nouvelle série prend d'abord les ratées, puis les questions jamais posées.
+  const priorite = (q) => { const s = etat.q[q.id]; return !s ? (vues.has(q.id) ? 3 : 1) : s.s === 0 ? 0 : 1 + s.s + (vues.has(q.id) ? 2 : 0); };
   function choisir(n) {
-    const listes = chs.map((k) => melange(Q[k]).sort((a, b) => priorite(a) - priorite(b)));
+    // Au plus la moitié de la série reprend des questions ratées : le reste est fait de questions nouvelles ou moins vues.
+    const part = Math.ceil(n / 2 / chs.length);
+    const listes = chs.map((k) => {
+      const l = melange(Q[k]).sort((a, b) => priorite(a) - priorite(b));
+      const ratees = l.filter((q) => priorite(q) === 0), autres = l.filter((q) => priorite(q) > 0);
+      return [...ratees.slice(0, part), ...autres, ...ratees.slice(part)];
+    });
     const tirage = [];
     for (let tour = 0; tirage.length < n && listes.some((l) => l.length > tour); tour++) {
       listes.forEach((l) => { if (l[tour] && tirage.length < n) tirage.push(l[tour]); });
@@ -48,6 +59,7 @@
     return melange(tirage);
   }
   function noter(q, ok) {
+    vues.add(q.id);
     if (apercu) return;
     const s = etat.q[q.id] || { n: 0, s: 0 };
     etat.q[q.id] = { n: s.n + 1, s: ok ? s.s + 1 : 0 };
@@ -83,9 +95,9 @@
       C.enregistrerScore(bons, tot);
       zone.append(
         el('p', { class: 'note-finale ' + (ratio >= 0.7 ? 'bon' : 'faible') }, bons + ' / ' + tot),
-        el('p', {}, 'Soit ' + Math.round(ratio * 20) + ' / 20. ', etoiles(nbEtoiles(ratio))),
+        el('p', {}, tot === 20 ? 'Ta note sur 20. ' : 'Soit ' + Math.round(ratio * 20) + ' / 20. ', etoiles(nbEtoiles(ratio))),
         el('p', {}, ratio >= 0.85 ? 'Excellent, c’est maîtrisé !' : ratio >= 0.7 ? 'Bien joué ! Regarde tes erreurs ci-dessous.'
-          : 'Relis le cours et tes erreurs, puis refais une série : les questions ratées reviendront.'));
+          : 'Relis le cours et tes erreurs, puis refais une série : les questions ratées reviendront, avec de nouvelles questions.'));
       if (chs.length > 1) {
         zone.append(el('div', { class: 'defile' }, el('table', {},
           el('tr', {}, el('th', {}, 'Chapitre'), el('th', {}, 'Réussite')),
@@ -98,7 +110,7 @@
         zone.append(el('h3', {}, 'Mes erreurs à revoir'), ...rates.map((q) => el('details', { open: '' },
           el('summary', { html: q.q }), el('p', { html: 'Bonne réponse : <b>' + q.bonne + '</b>' + (q.exp ? ' — ' + q.exp : '') }))));
       }
-      zone.append(el('button', { class: 'secondaire', onclick: debut }, 'Refaire une série'));
+      zone.append(el('button', { class: 'secondaire', onclick: debut }, 'Recommencer avec de nouvelles questions'));
     }
     debut();
   }
@@ -120,7 +132,7 @@
     ajouter('memo', 'Mémo', el('h2', {}, 'L’essentiel à retenir'),
       el('p', {}, 'Cache la fiche, essaie de tout redire à voix haute, puis vérifie.'), memo(k, true));
     ajouter('qcm', 'QCM', el('h2', {}, 'Je teste mes connaissances'),
-      el('p', {}, '15 questions tirées au hasard. Tu vois tout de suite si ta réponse est juste, avec une explication.'), zoneQcm(15));
+      el('p', {}, NB_QCM + ' questions tirées au hasard' + (NB_QCM === 20 ? ', notées sur 20' : '') + '. Tu vois tout de suite si ta réponse est juste, avec une explication.'), zoneQcm(NB_QCM));
     ajouter('exercices', 'Exercices', el('h2', {}, 'Je m’entraîne sur papier'),
       el('p', {}, 'Réponds sur ton cahier avec des phrases. Regarde la correction seulement après avoir cherché.'),
       ...D.exercices.flatMap((x, i) => [
@@ -145,13 +157,13 @@
   }
 
   racine.replaceChildren(
-    el('div', { class: 'barre' }, el('a', { href: '../index.html#/matiere/' + CLE }, '← ' + NOM), el('span', {}, '👤 ' + C.PROFILS[profil])),
-    el('header', { class: 'entete' }, el('small', {}, NOM.toUpperCase() + ' • 6e'), el('h1', {}, titre), el('p', {}, sousTitre)),
+    el('div', { class: 'barre' }, el('a', { href: (en3e ? '../../' : '../') + 'index.html#/matiere/' + CLE }, '← ' + NOM), el('span', {}, '👤 ' + C.PROFILS[profil])),
+    el('header', { class: 'entete' }, el('small', {}, NOM.toUpperCase() + ' • ' + CLASSE), el('h1', {}, titre), el('p', {}, sousTitre)),
     el('main', {},
       apercu && el('p', { class: 'apercu' }, 'Mode parent : vos réponses ne modifient pas la progression ' + (/^[aeiouy]/i.test(C.PROFILS[eleve]) ? 'd’' : 'de ') + C.PROFILS[eleve] + ' (questions à revoir, compétences cochées).'),
       el('nav', { class: 'ancres' }, ...sections.map((s) => el('a', { href: '#' + s.noeud.id }, s.nav))),
       ...sections.map((s) => s.noeud)));
-  document.title = titre + ' – ' + NOM + ' 6e';
+  document.title = titre + ' – ' + NOM + ' ' + CLASSE;
 
   // Schémas interactifs (ex. test de conductivité) : un bouton place l'objet, la lampe réagit.
   // Prononciation : tout élément avec data-dire est lu à voix haute en anglais quand on le touche.

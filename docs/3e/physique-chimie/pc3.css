@@ -1,0 +1,59 @@
+/* Physique-chimie 3e : notation des atomes et schémas interactifs de outils.js */
+.nucl { display: inline-flex; align-items: center; white-space: nowrap; vertical-align: middle; font-weight: 700; }
+.nucl > span { display: inline-flex; flex-direction: column; text-align: right; font-size: .68em; line-height: 1.05; margin-right: 1px; }
+.nucl sup, .nucl sub { font-size: inherit; line-height: inherit; vertical-align: baseline; position: static; }
+.grand-symbole { font-size: 2em; margin: 0 0 4px; }
+span.grand-symbole { font-size: 1.5em; margin-left: 6px; }
+
+.pc3 { background: #f4f8fc; border-radius: 12px; padding: 10px 14px; margin: 12px 0; break-inside: avoid; }
+.pc3 .choix { margin: 0 0 6px; }
+.pc3 .choix button { background: #e3ebf3; color: #18304a; padding: 9px 13px; margin: 4px 4px 4px 0; line-height: 1.2; }
+.pc3 .choix button small { font-weight: 500; }
+.pc3 .choix button.actif { background: #17605a; color: #fff; }
+.pc3 .resultat { font-weight: 500; margin: 6px 0; }
+.pc3 .fiche { width: 100%; }
+.pc3 .dessin { width: 100%; }
+
+.pc3 svg .proton { fill: #d1344a; stroke: #7d1426; stroke-width: 1; }
+.pc3 svg .neutron { fill: #9aa7b5; stroke: #56626f; stroke-width: 1; }
+.pc3 svg .electron { fill: #1766a5; stroke: #0d3f68; stroke-width: 1; }
+.pc3 svg .ion { fill: #d1344a; }
+.pc3 svg .signe { stroke: #fff; stroke-width: 1.8; fill: none; stroke-linecap: round; }
+.pc3 svg .orbite { fill: none; stroke: #8fa5ba; stroke-width: 1.3; stroke-dasharray: 4 4; }
+.pastille { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; margin-right: 4px; }
+.pastille.proton { background: #d1344a; }
+.pastille.neutron { background: #9aa7b5; }
+.pastille.electron { background: #1766a5; }
+
+/* Tableau périodique */
+.pc3-tp table { min-width: 660px; table-layout: fixed; margin: 4px 0; }
+.pc3-tp th { background: none; border: 0; color: #5b7088; font-size: 13px; padding: 2px; font-weight: 600; }
+.pc3-tp td { padding: 3px 0 5px; cursor: pointer; line-height: 1.1; border: 2px solid #fff; }
+.pc3-tp td.vide { border: 0; cursor: default; }
+.pc3-tp td small { display: block; font-size: 11px; color: #b0122d; text-align: left; padding-left: 3px; }
+.pc3-tp td b { font-size: 18px; }
+.pc3-tp td.g1 { background: #bfe0f5; }
+.pc3-tp td.g2 { background: #f6cfe0; }
+.pc3-tp td.g3 { background: #fbe9a6; }
+.pc3-tp td.actif { border-color: #18304a; background: #fff; }
+
+/* Courant dans un métal */
+.pc3-courant svg .metal { fill: #f3e3c8; stroke: #b98a5a; stroke-width: 2; }
+.pc3-courant svg .pile { fill: #9ccc65; stroke: #18304a; stroke-width: 2; }
+.pc3-courant svg .lampe { fill: #fff; stroke: #18304a; stroke-width: 2; transition: fill .3s; }
+.pc3-courant svg .fleche { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pc3-courant svg .fleche.vert { stroke: #1766a5; }
+.pc3-courant svg .fleche.rouge { stroke: #d1344a; }
+.pc3-courant svg .si-on, .pc3-courant svg .inter-ferme { display: none; }
+.pc3-courant[data-etat="on"] svg .si-on, .pc3-courant[data-etat="on"] svg .inter-ferme { display: inline; }
+.pc3-courant[data-etat="on"] svg .inter-ouvert { display: none; }
+.pc3-courant[data-etat="on"] svg .lampe { fill: #ffd84a; }
+
+/* Entraînement */
+.pc3-train .champs { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+.pc3-train label { display: flex; flex-direction: column; font-weight: 600; }
+.pc3-train input.juste { border-color: #16836b; background: #d8f3e6; }
+.pc3-train input.faux { border-color: #b52e37; background: #fde3e5; }
+.pc3-train .question { font-weight: 700; font-size: 1.1em; margin: 4px 0; }
+button.option .nucl, .enonce .nucl { font-size: 1.15em; }
+td.blanc { background: #fff8e3; color: #b58a1c; }
