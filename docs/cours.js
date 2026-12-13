@@ -28,7 +28,14 @@ window.COURS = {
     { id: 'devoirs-faits', nom: 'Devoirs faits', couleur: '#1f4e9c', icone: '📝', lecons: [] },
     { id: 'education-musicale', nom: 'Éducation musicale', couleur: '#e0526a', icone: '🎵', lecons: [] },
     { id: 'francais', nom: 'Français', couleur: '#b8123a', icone: '📖', lecons: [] },
-    { id: 'histoire-geographie', nom: 'Histoire-Géographie', couleur: '#e9825c', icone: '🌍', lecons: [] },
+    {
+      id: 'histoire-geographie', nom: 'Histoire-Géographie', couleur: '#e9825c', icone: '🌍',
+      lecons: [
+        { fichier: 'g1.html', titre: 'Géographie — Habiter une métropole : New York et Mumbai', description: 'Définitions (métropole, bidonville), habiter New York, habiter Mumbai, ressemblances et différences : résumé, QCM de 20 questions noté sur 20, exercices.' },
+        { fichier: 'g2.html', titre: 'Géographie — Métropoles et urbanisation dans le monde', description: 'Les chiffres de l’urbanisation, le planisphère des grandes métropoles et leur pays : cartes, étiquettes à glisser-déposer, entraînement, QCM noté sur 20.' },
+        { fichier: 'revision.html', titre: 'Révision générale — les métropoles', description: 'Un QCM de 20 questions mélangées sur les deux leçons, et les fiches mémo.' },
+      ],
+    },
     {
       id: 'mathematiques', nom: 'Mathématiques', couleur: '#e02045', icone: '📐',
       lecons: [

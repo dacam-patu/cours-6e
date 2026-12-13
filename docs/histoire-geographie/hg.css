@@ -1,0 +1,64 @@
+/* Histoire-géographie : couleurs de la matière, cartes des métropoles, entraînement. */
+body { --entete: #b8492a; --barre: #7d2f19; }
+.choisir .choix button { margin: 4px 6px 4px 0; background: #e3ebf3; color: #18304a; }
+.choisir .choix button.actif { background: #b8492a; color: #fff; }
+.legende { font-size: .92em; color: #44566a; text-align: center; margin-top: 0; }
+.pays { color: #c81e1e; font-weight: 700; }
+.rouge { color: #c81e1e; }
+
+svg.carte { min-width: 640px; border-radius: 10px; border: 2px solid #9cc8dd; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.carte .terre { fill: #f6dfb8; stroke: #c9a66b; stroke-width: .8; stroke-linejoin: round; }
+.carte .equateur { stroke: #6aa9c4; stroke-width: 1; stroke-dasharray: 6 5; }
+.carte .cadre { fill: none; stroke: #18304a; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.carte text { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.carte .ocean { fill: #2b86ad; font-style: italic; font-size: 11px; stroke: none; }
+.carte .nomv { fill: #111; font-weight: 700; font-size: 12.5px; }
+.carte .nomp { fill: #c81e1e; font-weight: 800; font-size: 11.5px; letter-spacing: .5px; }
+.carte-asie .nomv { font-size: 15px; } .carte-asie .nomp { font-size: 14px; } .carte-asie .ocean { font-size: 14px; }
+.carte .pt { fill: #fff; stroke: #111; stroke-width: 1.4; }
+.carte .centre { fill: #111; }
+.carte .top .pt { fill: #ffd500; }
+.carte .touche { fill: transparent; cursor: pointer; }
+.carte .anneau { fill: rgba(209, 52, 74, .18); stroke: #d1344a; stroke-width: 3; }
+.carte .cible .pt { fill: #d1344a; stroke: #7d0f20; } .carte .cible .centre { fill: #fff; }
+.carte .cible .nomv { font-size: 16px; fill: #7d0f20; }
+.cartes .nomp { display: none; }
+.cartes[data-etat="pays"] .nomp { display: inline; }
+.cartes[data-etat="muette"] .nomv { display: none; }
+.cartes[data-etat="muette"] .ville.vu .nomv { display: inline; }
+.cartes h4 { margin: 14px 0 0; }
+.pastille { display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #111; background: #fff; vertical-align: -2px; margin-left: 10px; }
+.pastille.top { background: #ffd500; margin-left: 0; }
+
+.hgjeu { background: #f4f8fc; border-radius: 12px; padding: 10px 14px; margin: 12px 0; }
+.hgjeu .jretour p { margin: 10px 0 6px; }
+
+/* Ressemblances et différences (schéma du professeur) */
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 12px 0; }
+.compare > div { border-radius: 12px; padding: 10px 14px; break-inside: avoid; }
+.compare h4 { margin: 0 0 6px; text-align: center; }
+.compare ul { margin: 0; padding-left: 20px; }
+.compare .res { background: #ffd9d9; border: 2px solid #e58b8b; }
+.compare .dif { background: #dbe8ff; border: 2px solid #8fb0e8; }
+
+/* Glisser-déposer des étiquettes sur la carte */
+.hgdrop { background: #f4f8fc; border-radius: 12px; padding: 10px 14px; margin: 12px 0; }
+.hgdrop .choix button { background: #e3ebf3; color: #18304a; margin: 4px 6px 4px 0; }
+.hgdrop .choix button.actif { background: #b8492a; color: #fff; }
+.plateau { position: sticky; top: 0; z-index: 5; background: #fffbe9; border: 2px dashed #d8c27a; border-radius: 10px; padding: 6px; min-height: 30px; display: flex; flex-wrap: wrap; gap: 6px; }
+.plateau .etq { margin: 0; padding: 8px 11px; background: #fff; color: #111; border: 2px solid #111; border-radius: 8px; font-weight: 700; font-size: 15px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; position: relative; }
+.plateau.pays .etq { color: #c81e1e; border-color: #c81e1e; letter-spacing: .5px; }
+.plateau .etq.porte { z-index: 30; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); opacity: .92; cursor: grabbing; }
+.plateau .etq.choisi { background: #fff3b0; outline: 3px solid #f08a00; }
+.plateau .etq.non { background: #fde3e5; }
+.dscore { min-height: 1.5em; margin: 6px 0; font-weight: 600; }
+.dscore button { padding: 8px 14px; }
+.dcarte { min-width: 640px; }
+.dcarte svg.carte { margin: 0 auto; }
+.dcarte .depot rect { fill: rgba(255, 255, 255, .8); stroke: #c81e1e; stroke-width: 1.3; stroke-dasharray: 4 3; }
+.dcarte .depot:not(.ok) > text { display: none; }
+.dcarte .depot.ok rect { display: none; }
+.dcarte .depot.non rect, .dcarte .depot.non .pt { fill: #f7a8b0; }
+.dcarte.villes .ville:not(.depot) { opacity: .3; }
+.dcarte.villes .ville.depot:not(.ok) .pt { fill: #fff; stroke: #c2410c; stroke-width: 2.2; }
+.dcarte.villes .ville.depot.ok .pt { fill: #7ed99b; }
