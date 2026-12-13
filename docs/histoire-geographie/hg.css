@@ -9,7 +9,7 @@ body { --entete: #b8492a; --barre: #7d2f19; }
 svg.carte { min-width: 640px; border-radius: 10px; border: 2px solid #9cc8dd; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .carte .terre { fill: #f8ead0; stroke: #a8875a; stroke-width: .7; stroke-linejoin: round; }
 .carte .terre.metro { fill: #f3d29b; }
-.cartes[data-etat="muette"] .terre.metro, .hgjeu .terre.metro, .dcarte .terre.metro { fill: #f8ead0; } /* pas d'indice sur la carte muette, dans l'entraînement ni dans les glisser-déposer */
+.cartes[data-etat="muette"] .terre.metro, .hgjeu .terre.metro, .dcarte .terre.metro, .devoir .terre.metro { fill: #f8ead0; } /* pas d'indice sur la carte muette, dans l'entraînement ni dans les glisser-déposer */
 .carte .equateur { stroke: #6aa9c4; stroke-width: 1; stroke-dasharray: 6 5; }
 .carte .cadre { fill: none; stroke: #18304a; stroke-width: 1.2; stroke-dasharray: 5 4; }
 .carte text { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
@@ -80,3 +80,11 @@ svg.carte { min-width: 640px; border-radius: 10px; border: 2px solid #9cc8dd; to
 .devoir .etape { color: #5b7088; font-weight: 600; margin: 0 0 4px; }
 .devoir .valider { margin-top: 12px; }
 .devoir .erreurs li { margin: 6px 0; }
+.devoir .champ { display: block; font-weight: 700; margin: 12px 0; max-width: 520px; }
+.devoir .champ input { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 20px; font-weight: 500; margin-top: 4px; padding: 12px; border: 2px solid #c6d5e4; border-radius: 10px; }
+.devoir .champ input:focus { border-color: #b8492a; outline: none; }
+.ecrit svg.carte { min-width: 0; margin: 0; }
+.ecrit .enonce { margin-top: 12px; }
+.ecrit.asie { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 4px 18px; align-items: center; }
+.ecrit.monde .champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 18px; }
+.ecrit.monde .champ { margin: 6px 0; max-width: none; }

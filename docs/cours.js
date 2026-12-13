@@ -33,7 +33,7 @@ window.COURS = {
       lecons: [
         { fichier: 'g1.html', titre: 'Géographie — Habiter une métropole : New York et Mumbai', description: 'Définitions (métropole, bidonville), habiter New York, habiter Mumbai, ressemblances et différences : résumé, QCM de 20 questions noté sur 20, exercices.' },
         { fichier: 'g2.html', titre: 'Géographie — Métropoles et urbanisation dans le monde', description: 'Les chiffres de l’urbanisation, le planisphère des grandes métropoles et leur pays : cartes, étiquettes à glisser-déposer, entraînement, QCM noté sur 20.' },
-        { fichier: 'devoir.html', titre: 'Devoir blanc — les métropoles (sur 20)', description: 'Comme l’évaluation : 8 questions de connaissances, puis le planisphère (placer les 34 métropoles en noir et les pays en majuscules rouges). Note sur 20 et correction à la fin.' },
+        { fichier: 'devoir.html', titre: 'Devoir blanc — les métropoles (sur 20)', description: 'Comme l’évaluation : 8 questions de connaissances, le planisphère (placer les 34 métropoles en noir et les pays en majuscules rouges), puis 5 métropoles dont il faut écrire le nom et le pays au clavier. Note sur 20 et correction à la fin.' },
         { fichier: 'revision.html', titre: 'Révision générale — les métropoles', description: 'Un QCM de 20 questions mélangées sur les deux leçons, et les fiches mémo.' },
       ],
     },
