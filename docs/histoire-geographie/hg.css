@@ -70,3 +70,13 @@ svg.carte { min-width: 640px; border-radius: 10px; border: 2px solid #9cc8dd; to
 /* Le zoom sur l'Asie est plus haut : sa largeur est limitée pour qu'il tienne en entier dans l'écran. */
 .defile.large.asie { width: min(calc(100vw - 12px), 122vh); margin-left: calc(50% - min(50vw - 6px, 61vh)); }
 @media print { .defile.large { width: auto; margin-left: 0; } }
+
+/* Devoir blanc : étiquettes posées sans correction immédiate */
+.plateau .etq[hidden] { display: none; }
+.dcarte .depot.mis > text { display: inline; }
+.examen .depot.mis rect { stroke-dasharray: none; fill: #fff; }
+.examen .dcarte.villes .ville.depot.mis .pt { fill: #cfe4ff; }
+.devoir .bareme td:last-child, .devoir .bareme th:last-child { white-space: nowrap; font-weight: 700; }
+.devoir .etape { color: #5b7088; font-weight: 600; margin: 0 0 4px; }
+.devoir .valider { margin-top: 12px; }
+.devoir .erreurs li { margin: 6px 0; }

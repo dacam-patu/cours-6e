@@ -56,7 +56,7 @@
     ['ROYAUME-UNI', -20, 58.5, 'monde'], ['FRANCE', 3.5, 42.6, 'monde'], ['RUSSIE', 75, 59.5, 'monde'], ['TURQUIE', 45, 39.3, 'monde'], ['ÉGYPTE', 30, 23.3, 'monde'],
     ['NIGERIA', 7.5, 11, 'monde'], ['RD CONGO', 28, -1.5, 'monde'],
     ['PAKISTAN', 67.5, 29, 'asie'], ['INDE', 78.5, 18.3, 'asie'], ['BANGLADESH', 90.5, 19.3, 'asie'], ['THAÏLANDE', 101.5, 17.5, 'asie'], ['INDONÉSIE', 114, -1.2, 'asie'],
-    ['CHINE', 104, 35.5, 'asie'], ['CORÉE DU SUD', 126.5, 33.2, 'asie'], ['JAPON', 145, 40.5, 'asie'], ['PHILIPPINES', 130, 11, 'asie'],
+    ['CHINE', 104, 35.5, 'asie'], ['CORÉE DU SUD', 126.5, 33.2, 'asie'], ['JAPON', 144, 40.5, 'asie'], ['PHILIPPINES', 130, 11, 'asie'],
   ];
   const ZONES = {
     monde: { lon0: -130, lat0: 66, k: 3.16, w: 901, h: 354, r: 4.6 },
@@ -89,7 +89,7 @@
     oceans.forEach(([n, lo, la]) => { h += `<text x="${x(lo)}" y="${y(la)}" ${mil} class="ocean">${n}</text>`; });
     if (zone === 'monde') h += `<rect x="${x(58)}" y="${y(47)}" width="${92 * Z.k}" height="${59 * Z.k}" class="cadre"/><text x="${x(104)}" y="${+y(-12) + 13}" ${mil} class="ocean">Asie : voir le zoom</text>`;
     if (o.exo === 'pays') PAYS.filter((p) => p[3] === zone).forEach(([n, lo, la]) => {
-      const lw = n.length * Z.r * 1.5 + 8, lh = Z.r * 3.3;
+      const lw = (o.examen ? 7 : n.length) * Z.r * 1.5 + 8, lh = Z.r * 3.3;
       h += `<g class="depot" data-id="${n}"><rect x="${x(lo) - lw / 2}" y="${y(la) - lh * 0.72}" width="${lw}" height="${lh}" rx="4"/><text x="${x(lo)}" y="${y(la)}" ${mil} class="nomp">${n}</text></g>`;
     });
     else if (!o.muette && !o.exo) PAYS.filter((p) => p[3] === zone).forEach(([n, lo, la]) => { h += `<text x="${x(lo)}" y="${y(la)}" ${mil} class="nomp">${n}</text>`; });
@@ -174,18 +174,54 @@
       '<button data-drop="monde-villes">Les métropoles · monde</button><button data-drop="asie-villes">Les métropoles · Asie</button></p>' +
       '<div class="dzone"><p>Choisis un exercice : fais <b>glisser chaque étiquette</b> jusqu’à sa place sur la carte.</p></div></div>';
   }
-  function exoGlisser(z, code) {
+  function exoGlisser(z, code, examen) {
     const [zone, mode] = code.split('-');
     const noms = mode === 'pays' ? PAYS.filter((p) => p[3] === zone).map((p) => p[0]) : VILLES.filter((v) => v.z === zone).map((v) => v.nom);
     z.dataset.err = 0; z.dataset.reste = noms.length; z.dataset.code = code;
+    z.classList.toggle('examen', !!examen);
     z.querySelectorAll('[data-drop]').forEach((b) => b.classList.toggle('actif', b.dataset.drop === code));
     z.querySelector('.dzone').innerHTML =
       `<p>${mode === 'pays' ? 'Fais glisser chaque <b class="rouge">PAYS</b> dans le cadre rouge posé sur ce pays (aide-toi des métropoles).' : 'Fais glisser le nom de chaque <b>métropole</b> sur son point.'} Tu peux aussi toucher une étiquette, puis toucher sa place.</p>` +
       `<div class="plateau ${mode}">` + melange(noms).map((n) => `<button class="etq" data-id="${n}">${n}</button>`).join('') + '</div><p class="dscore"></p>' +
-      `<div class="defile large ${zone}"><div class="dcarte ${mode}">` + carte(zone, { exo: mode }) + '</div></div>';
+      `<div class="defile large ${zone}"><div class="dcarte ${mode}">` + carte(zone, { exo: mode, examen }) + '</div></div>';
+    if (examen) majExamen(z);
   }
   const distance = (r, x, y) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
+  // Mode devoir : l'étiquette reste où on la pose, sans dire si c'est juste ; on la reprend en la touchant sur la carte.
+  function plusProche(z, cx, cy) {
+    let pres = null, d0 = 1e9;
+    z.querySelectorAll('.depot').forEach((c) => { const d = distance(c.querySelector('rect, .pt').getBoundingClientRect(), cx, cy); if (d < d0) { d0 = d; pres = c; } });
+    return d0 <= 45 ? pres : null;
+  }
+  function majExamen(z) {
+    const n = z.querySelectorAll('.etq:not([hidden])').length;
+    z.querySelector('.dscore').textContent = n ? 'Encore ' + n + ' étiquette' + (n > 1 ? 's' : '') + ' à placer. Pour reprendre une étiquette posée, touche-la sur la carte.' : 'Tout est placé. Vérifie bien, puis valide.';
+  }
+  function liberer(z, depot) {
+    if (!depot.dataset.mis) return;
+    const c = [...z.querySelectorAll('.etq')].find((e) => e.dataset.id === depot.dataset.mis);
+    if (c) c.hidden = false;
+    delete depot.dataset.mis; depot.classList.remove('mis'); depot.querySelector('text').textContent = depot.dataset.id;
+    majExamen(z);
+  }
+  function poserExamen(z, chip, cx, cy) {
+    const d = plusProche(z, cx, cy);
+    if (!d) return;
+    liberer(z, d);
+    d.dataset.mis = chip.dataset.id; d.classList.add('mis'); d.querySelector('text').textContent = chip.dataset.id; chip.hidden = true;
+    majExamen(z);
+  }
+  // Fin d'une carte du devoir : compte les étiquettes justes et renvoie les erreurs.
+  function corriger(z) {
+    const r = { total: 0, bons: 0, erreurs: [] };
+    z.querySelectorAll('.depot').forEach((d) => {
+      r.total++;
+      if (d.dataset.mis === d.dataset.id) r.bons++; else r.erreurs.push({ attendu: d.dataset.id, mis: d.dataset.mis || '' });
+    });
+    return r;
+  }
   function deposer(z, chip, cx, cy) {
+    if (z.classList.contains('examen')) { poserExamen(z, chip, cx, cy); return; }
     let pres = null, dPres = 1e9, bon = null, dBon = 1e9;
     z.querySelectorAll('.depot:not(.ok)').forEach((c) => {
       const d = distance(c.querySelector('rect, .pt').getBoundingClientRect(), cx, cy);
@@ -235,6 +271,7 @@
     if (!c) return;
     const z = c.closest('.hgdrop'), chip = z.querySelector('.etq.choisi');
     if (chip) { chip.classList.remove('choisi'); deposer(z, chip, ev.clientX, ev.clientY); }
+    else if (z.classList.contains('examen')) { const d = plusProche(z, ev.clientX, ev.clientY); if (d) liberer(z, d); }
   });
 
   // Tableau des métropoles par continent (avec leur pays).
@@ -293,5 +330,5 @@
     return S(560, 200, h, 640) + '<p class="legende"><b>À gauche</b> : le bidonville, des maisons petites et serrées, en tôles, sans sanitaires ; on s’y déplace à pied. <b>À droite, à l’écart</b> : les quartiers modernes, en construction, des habitants riches.</p>';
   }
 
-  window.HG = { carte, cartes, jeu, glisser, liste, croissance, newYork, mumbai, VILLES };
+  window.HG = { carte, cartes, jeu, glisser, exoGlisser, corriger, melange, liste, croissance, newYork, mumbai, VILLES };
 })();
