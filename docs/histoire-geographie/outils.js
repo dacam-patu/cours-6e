@@ -89,7 +89,7 @@
     oceans.forEach(([n, lo, la]) => { h += `<text x="${x(lo)}" y="${y(la)}" ${mil} class="ocean">${n}</text>`; });
     if (zone === 'monde') h += `<rect x="${x(58)}" y="${y(47)}" width="${92 * Z.k}" height="${59 * Z.k}" class="cadre"/><text x="${x(104)}" y="${+y(-12) + 13}" ${mil} class="ocean">Asie : voir le zoom</text>`;
     if (o.exo === 'pays') PAYS.filter((p) => p[3] === zone).forEach(([n, lo, la]) => {
-      const lw = n.length * Z.r * 1.75 + 10, lh = Z.r * 3.6;
+      const lw = n.length * Z.r * 1.5 + 8, lh = Z.r * 3.3;
       h += `<g class="depot" data-id="${n}"><rect x="${x(lo) - lw / 2}" y="${y(la) - lh * 0.72}" width="${lw}" height="${lh}" rx="4"/><text x="${x(lo)}" y="${y(la)}" ${mil} class="nomp">${n}</text></g>`;
     });
     else if (!o.muette && !o.exo) PAYS.filter((p) => p[3] === zone).forEach(([n, lo, la]) => { h += `<text x="${x(lo)}" y="${y(la)}" ${mil} class="nomp">${n}</text>`; });
@@ -114,7 +114,7 @@
       '<button data-val="muette" data-msg="Carte muette : dis le nom de la métropole et son pays, puis <b>touche le point</b> pour vérifier.">Carte muette</button></p>' +
       '<p class="resultat">Les grandes métropoles. En <b>jaune</b> : les 10 premières métropoles mondiales.</p>' +
       '<h4>Le monde</h4><div class="defile large">' + carte('monde') + '</div>' +
-      '<h4>Zoom sur l’Asie</h4><div class="defile">' + carte('asie') + '</div>' +
+      '<h4>Zoom sur l’Asie</h4><div class="defile large asie">' + carte('asie') + '</div>' +
       '<p class="legende"><span class="pastille top"></span> l’une des 10 premières métropoles mondiales <span class="pastille"></span> autre grande métropole (plus de 7 millions d’habitants)</p></div>';
   }
 
@@ -136,7 +136,7 @@
       return;
     }
     const v = s.villes[s.i], nom = s.etape === 0;
-    z.querySelector('.jcarte').innerHTML = `<div class="defile${v.z === 'monde' ? ' large' : ''}">` + carte(v.z, { muette: true, cible: v.id, nomCible: !nom }) + '</div>';
+    z.querySelector('.jcarte').innerHTML = `<div class="defile large ${v.z}">` + carte(v.z, { muette: true, cible: v.id, nomCible: !nom }) + '</div>';
     s.bonne = nom ? v.nom : v.pays;
     const autres = nom ? melange(VILLES.filter((a) => a.z === v.z && a.id !== v.id)).slice(0, 3).map((a) => a.nom)
       : melange(nomsPays(v.z).filter((p) => p !== v.pays)).slice(0, 3);
@@ -182,7 +182,7 @@
     z.querySelector('.dzone').innerHTML =
       `<p>${mode === 'pays' ? 'Fais glisser chaque <b class="rouge">PAYS</b> dans le cadre rouge posé sur ce pays (aide-toi des métropoles).' : 'Fais glisser le nom de chaque <b>métropole</b> sur son point.'} Tu peux aussi toucher une étiquette, puis toucher sa place.</p>` +
       `<div class="plateau ${mode}">` + melange(noms).map((n) => `<button class="etq" data-id="${n}">${n}</button>`).join('') + '</div><p class="dscore"></p>' +
-      `<div class="defile${zone === 'monde' ? ' large' : ''}"><div class="dcarte ${mode}">` + carte(zone, { exo: mode }) + '</div></div>';
+      `<div class="defile large ${zone}"><div class="dcarte ${mode}">` + carte(zone, { exo: mode }) + '</div></div>';
   }
   const distance = (r, x, y) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
   function deposer(z, chip, cx, cy) {

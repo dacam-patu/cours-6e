@@ -67,4 +67,6 @@ svg.carte { min-width: 640px; border-radius: 10px; border: 2px solid #9cc8dd; to
 
 /* Carte du monde agrandie : elle sort de la colonne et prend toute la largeur de l'écran. */
 .defile.large { width: calc(100vw - 12px); margin-left: calc(50% - 50vw + 6px); }
+/* Le zoom sur l'Asie est plus haut : sa largeur est limitée pour qu'il tienne en entier dans l'écran. */
+.defile.large.asie { width: min(calc(100vw - 12px), 122vh); margin-left: calc(50% - min(50vw - 6px, 61vh)); }
 @media print { .defile.large { width: auto; margin-left: 0; } }
