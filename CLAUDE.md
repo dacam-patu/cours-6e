@@ -71,7 +71,7 @@ Même moteur commun (`assets/chapitre.js`) : `s1.html`… `s5.html` et `revision
 Même moteur commun (`assets/chapitre.js`) : `g1.html` (Habiter New York et Mumbai), `g2.html` (Métropoles et urbanisation dans le monde), `revision.html`, avec `<body data-ch="g1" data-matiere="histoire-geographie" data-nom="Histoire-Géographie" data-qcm="20">`.
 
 - `donnees/g*.js` : les leçons. Les phrases que le professeur écrit en rouge (à savoir par cœur) sont en `<b class="rouge">`.
-- `outils.js` (`HG`) + `hg.css` : planisphère redessiné en SVG (`TERRES`, `VILLES`, `PAYS` en longitude/latitude ; carte du monde + zoom Asie), `HG.cartes()` (métropoles / + pays / muette), `HG.glisser()` (étiquettes à glisser-déposer, au doigt), `HG.jeu()` (nom puis pays, sur 20), `HG.liste()`, `HG.croissance()`, `HG.newYork()`, `HG.mumbai()`.
+- `outils.js` (`HG`) + `hg.css` : planisphère redessiné en SVG (`VILLES`, `PAYS` en longitude/latitude ; carte du monde + zoom Asie ; frontières des pays dans `monde.js`, fichier généré d'après Natural Earth 1:110m, domaine public), `HG.cartes()` (métropoles / + pays / muette), `HG.glisser()` (étiquettes à glisser-déposer, au doigt), `HG.jeu()` (nom puis pays, sur 20), `HG.liste()`, `HG.croissance()`, `HG.newYork()`, `HG.mumbai()`.
 - Les métropoles sont celles de la carte du manuel (p. 198-199), qui n'est pas reprise en image. Captures du cours et PDF d'origine non commités (`.gitignore`).
 
 ## Ajouter une leçon autonome (autres matières)
