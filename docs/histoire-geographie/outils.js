@@ -15,7 +15,7 @@
   // e : étiquette [dx, dy, ancrage]. d : léger décalage du point quand deux villes se touchent.
   const V = (id, nom, pays, cont, lon, lat, z, e, top, d) => ({ id, nom, pays, cont, lon, lat, z, e, top: !!top, d: d || [0, 0] });
   const VILLES = [
-    V('la', 'Los Angeles', 'États-Unis', 'Amérique', -118.2, 34, 'monde', [-8, 4, 'end']),
+    V('la', 'Los Angeles', 'États-Unis', 'Amérique', -118.2, 34, 'monde', [5, -8, 'start']),
     V('ny', 'New York', 'États-Unis', 'Amérique', -74, 40.7, 'monde', [8, 4, 'start']),
     V('mexico', 'Mexico', 'Mexique', 'Amérique', -99.1, 19.4, 'monde', [-8, 11, 'end']),
     V('bogota', 'Bogota', 'Colombie', 'Amérique', -74.1, 4.7, 'monde', [-8, 4, 'end']),
@@ -52,14 +52,14 @@
   ];
   // Noms des pays, à écrire en majuscules rouges : [texte, longitude, latitude, carte]
   const PAYS = [
-    ['ÉTATS-UNIS', -99, 39, 'monde'], ['MEXIQUE', -102.5, 25.5, 'monde'], ['COLOMBIE', -59, 4.3, 'monde'], ['BRÉSIL', -52, -9, 'monde'], ['ARGENTINE', -67, -43, 'monde'],
-    ['ROYAUME-UNI', -20, 58.5, 'monde'], ['FRANCE', 3.5, 42.6, 'monde'], ['RUSSIE', 75, 62, 'monde'], ['TURQUIE', 45, 39.3, 'monde'], ['ÉGYPTE', 30, 23.3, 'monde'],
+    ['ÉTATS-UNIS', -98, 43.5, 'monde'], ['MEXIQUE', -102.5, 25.5, 'monde'], ['COLOMBIE', -59, 4.3, 'monde'], ['BRÉSIL', -52, -9, 'monde'], ['ARGENTINE', -67, -43, 'monde'],
+    ['ROYAUME-UNI', -20, 58.5, 'monde'], ['FRANCE', 3.5, 42.6, 'monde'], ['RUSSIE', 75, 59.5, 'monde'], ['TURQUIE', 45, 39.3, 'monde'], ['ÉGYPTE', 30, 23.3, 'monde'],
     ['NIGERIA', 7.5, 11, 'monde'], ['RD CONGO', 28, -1.5, 'monde'],
     ['PAKISTAN', 67.5, 29, 'asie'], ['INDE', 78.5, 18.3, 'asie'], ['BANGLADESH', 90.5, 19.3, 'asie'], ['THAÏLANDE', 101.5, 17.5, 'asie'], ['INDONÉSIE', 114, -1.2, 'asie'],
     ['CHINE', 104, 35.5, 'asie'], ['CORÉE DU SUD', 126.5, 33.2, 'asie'], ['JAPON', 145, 40.5, 'asie'], ['PHILIPPINES', 130, 11, 'asie'],
   ];
   const ZONES = {
-    monde: { lon0: -150, lat0: 72, k: 2.73, w: 901, h: 328, r: 4.3 },
+    monde: { lon0: -130, lat0: 66, k: 3.16, w: 901, h: 354, r: 4.6 },
     asie: { lon0: 58, lat0: 47, k: 8, w: 736, h: 472, r: 6.5 },
   };
 
@@ -84,7 +84,7 @@
     // Équateur
     if (+y(0) < Z.h) h += `<line x1="0" x2="${Z.w}" y1="${y(0)}" y2="${y(0)}" class="equateur"/><text x="${Z.w - 6}" y="${y(0) - 5}" text-anchor="end" class="ocean">Équateur</text>`;
     const oceans = zone === 'monde'
-      ? [['Océan Pacifique', -122, -8], ['Océan Atlantique', -32, 27], ['Océan Indien', 78, -25], ['Océan Pacifique', 160, 22]]
+      ? [['Océan Pacifique', -108, -12], ['Océan Atlantique', -32, 27], ['Océan Indien', 78, -25]]
       : [['Océan Indien', 82, -3], ['Océan Pacifique', 140, 22]];
     oceans.forEach(([n, lo, la]) => { h += `<text x="${x(lo)}" y="${y(la)}" ${mil} class="ocean">${n}</text>`; });
     if (zone === 'monde') h += `<rect x="${x(58)}" y="${y(47)}" width="${92 * Z.k}" height="${59 * Z.k}" class="cadre"/><text x="${x(104)}" y="${+y(-12) + 13}" ${mil} class="ocean">Asie : voir le zoom</text>`;
@@ -103,7 +103,7 @@
         (nom ? `<text x="${cx + v.e[0]}" y="${cy + v.e[1]}" text-anchor="${v.e[2]}" class="nomv">${v.nom}</text>` : '') +
         (o.muette ? '' : `<circle cx="${cx}" cy="${cy}" r="${Z.r * 2.4}" class="touche"/>`) + '</g>';
     });
-    return S(Z.w, Z.h, h, 1100, 'carte carte-' + zone);
+    return S(Z.w, Z.h, h, zone === 'monde' ? 1400 : 1100, 'carte carte-' + zone);
   }
 
   // Les deux cartes à étudier, avec trois affichages : métropoles, métropoles + pays, carte muette (toucher un point pour vérifier).
@@ -113,7 +113,7 @@
       '<button data-val="pays" data-msg="En <b style=&quot;color:#c81e1e&quot;>MAJUSCULES ROUGES</b> : le pays de chaque métropole, comme sur ta carte d’évaluation.">Métropoles + pays</button>' +
       '<button data-val="muette" data-msg="Carte muette : dis le nom de la métropole et son pays, puis <b>touche le point</b> pour vérifier.">Carte muette</button></p>' +
       '<p class="resultat">Les grandes métropoles. En <b>jaune</b> : les 10 premières métropoles mondiales.</p>' +
-      '<h4>Le monde</h4><div class="defile">' + carte('monde') + '</div>' +
+      '<h4>Le monde</h4><div class="defile large">' + carte('monde') + '</div>' +
       '<h4>Zoom sur l’Asie</h4><div class="defile">' + carte('asie') + '</div>' +
       '<p class="legende"><span class="pastille top"></span> l’une des 10 premières métropoles mondiales <span class="pastille"></span> autre grande métropole (plus de 7 millions d’habitants)</p></div>';
   }
@@ -136,7 +136,7 @@
       return;
     }
     const v = s.villes[s.i], nom = s.etape === 0;
-    z.querySelector('.jcarte').innerHTML = '<div class="defile">' + carte(v.z, { muette: true, cible: v.id, nomCible: !nom }) + '</div>';
+    z.querySelector('.jcarte').innerHTML = `<div class="defile${v.z === 'monde' ? ' large' : ''}">` + carte(v.z, { muette: true, cible: v.id, nomCible: !nom }) + '</div>';
     s.bonne = nom ? v.nom : v.pays;
     const autres = nom ? melange(VILLES.filter((a) => a.z === v.z && a.id !== v.id)).slice(0, 3).map((a) => a.nom)
       : melange(nomsPays(v.z).filter((p) => p !== v.pays)).slice(0, 3);
@@ -182,7 +182,7 @@
     z.querySelector('.dzone').innerHTML =
       `<p>${mode === 'pays' ? 'Fais glisser chaque <b class="rouge">PAYS</b> dans le cadre rouge posé sur ce pays (aide-toi des métropoles).' : 'Fais glisser le nom de chaque <b>métropole</b> sur son point.'} Tu peux aussi toucher une étiquette, puis toucher sa place.</p>` +
       `<div class="plateau ${mode}">` + melange(noms).map((n) => `<button class="etq" data-id="${n}">${n}</button>`).join('') + '</div><p class="dscore"></p>' +
-      `<div class="defile"><div class="dcarte ${mode}">` + carte(zone, { exo: mode }) + '</div></div>';
+      `<div class="defile${zone === 'monde' ? ' large' : ''}"><div class="dcarte ${mode}">` + carte(zone, { exo: mode }) + '</div></div>';
   }
   const distance = (r, x, y) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
   function deposer(z, chip, cx, cy) {

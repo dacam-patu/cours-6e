@@ -64,3 +64,7 @@ svg.carte { min-width: 640px; border-radius: 10px; border: 2px solid #9cc8dd; to
 .dcarte.villes .ville:not(.depot) { opacity: .3; }
 .dcarte.villes .ville.depot:not(.ok) .pt { fill: #fff; stroke: #c2410c; stroke-width: 2.2; }
 .dcarte.villes .ville.depot.ok .pt { fill: #7ed99b; }
+
+/* Carte du monde agrandie : elle sort de la colonne et prend toute la largeur de l'écran. */
+.defile.large { width: calc(100vw - 12px); margin-left: calc(50% - 50vw + 6px); }
+@media print { .defile.large { width: auto; margin-left: 0; } }
