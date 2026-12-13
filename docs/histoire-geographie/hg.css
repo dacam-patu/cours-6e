@@ -9,6 +9,7 @@ body { --entete: #b8492a; --barre: #7d2f19; }
 svg.carte { min-width: 640px; border-radius: 10px; border: 2px solid #9cc8dd; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .carte .terre { fill: #f8ead0; stroke: #a8875a; stroke-width: .7; stroke-linejoin: round; }
 .carte .terre.metro { fill: #f3d29b; }
+.cartes[data-etat="muette"] .terre.metro, .hgjeu .terre.metro { fill: #f8ead0; } /* pas d'indice sur la carte muette ni dans l'entraînement */
 .carte .equateur { stroke: #6aa9c4; stroke-width: 1; stroke-dasharray: 6 5; }
 .carte .cadre { fill: none; stroke: #18304a; stroke-width: 1.2; stroke-dasharray: 5 4; }
 .carte text { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
